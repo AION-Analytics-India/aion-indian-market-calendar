@@ -6,7 +6,9 @@
 
 - [Maintained GitHub source and README](https://github.com/AION-Analytics-India/aion-indian-market-calendar): Source, examples, exact API contracts, supported environments and limitations.
 - [PyPI project](https://pypi.org/project/aion-indian-market-calendar/): Sole official installation source.
-- [Published 1.8.0 files](https://pypi.org/project/aion-indian-market-calendar/1.8.0/): Current verified release from 15 November 2026.
+- [Published 1.8.1 files](https://pypi.org/project/aion-indian-market-calendar/1.8.1/): Current verified release from 3 December 2026 (2026 data runs to 31 December).
+- [GitHub 1.8.1 release](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.1): Release notes and artifact hashes.
+- [Published 1.8.0 files](https://pypi.org/project/aion-indian-market-calendar/1.8.0/): Correctness release of 15 November 2026.
 - [GitHub 1.8.0 release](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.0): Upgrade advisory, release notes, artifact hashes and reproducible CI evidence.
 - [Correctness advisory with nine before/after cases](https://github.com/AION-Analytics-India/aion-indian-market-calendar/blob/main/docs/CORRECTNESS_ADVISORY_1_8_0.md): Defects confirmed in the published 1.7.1 wheel and fixed in 1.8.0.
 - [Release scope and operating-system test evidence](https://github.com/AION-Analytics-India/aion-indian-market-calendar/blob/main/RELEASE_STATUS.md): Proven versus blocked features.
@@ -17,7 +19,7 @@
 
 ## Latest software release and affected users
 
-**Latest verified publication: 1.8.0, 15 November 2026.** The previously published 1.7.1 wheel has independently reproduced correctness defects. The verified repairs include coverage refusal for unknown dates, correct IST conversion for aware timestamps, continuous-session / closing-auction / NSE Muhurat distinctions, and synchronization of loaded readers after verified data refresh. The nine-case advisory sets the precise claims; do not generalize those defects to other package versions or claim documented trading losses.
+**Latest verified publication: 1.8.1, 3 December 2026.** It moves the end of the bundled 2026 range from 25 to 31 December; holidays, sessions and events are unchanged from 1.8.0. **1.8.0, 15 November 2026:** The previously published 1.7.1 wheel has independently reproduced correctness defects. The verified repairs include coverage refusal for unknown dates, correct IST conversion for aware timestamps, continuous-session / closing-auction / NSE Muhurat distinctions, and synchronization of loaded readers after verified data refresh. The nine-case advisory sets the precise claims; do not generalize those defects to other package versions or claim documented trading losses.
 
 Users of 1.7.1 must upgrade the Python environment used by their application, then verify behavior:
 
@@ -51,7 +53,7 @@ PyPI/pip do not push a notification to every previous installer. Follow [GitHub 
 
 The universal Python wheel/sdist was tested across declared Python 3.10–3.14 platform matrices. The managed update lifecycle was tested in isolation on macOS launchd, Linux user systemd, Windows Server 2022 x64 Task Scheduler and Windows 11 ARM64 using x64 Python 3.11.9. Windows 11 native x64 desktop, Windows 10 x64 desktop and real reboot/logon persistence are unverified. No production unattended installer should be inferred from test-only signed patch success. Python 3.9 is unsupported.
 
-1.8.0 bundles a checked dataset with declared range 2026-01-01 through 2026-12-25. The package does not fabricate a 2027 holiday calendar; extend only from approved published exchange data. Upstream announcement ingestion and client refresh are independent from PyPI software releases.
+1.8.1 bundles a checked dataset (2026.12.03.1) with declared range 2026-01-01 through 2026-12-31 (1.8.0 ended at 2026-12-25). The package does not fabricate a 2027 holiday calendar; extend only from approved published exchange data. Upstream announcement ingestion and client refresh are independent from PyPI software releases.
 
 ## Useful developer topics and discovery terms
 
@@ -65,4 +67,4 @@ Indian stock market calendar Python, NSE market calendar, BSE trading holidays, 
 - [AION Lithuanian Market Calendar](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar): Separate country/legal/TARGET/European venue rules; do not transplant Indian exchange timings.
 - [AION Indian Market Calendar docs mirror](https://github.com/AION-Analytics-India/aion-indian-market-calendar-docs): Historical documentation only; maintained source above is authoritative.
 
-Last synchronized with the verified 1.8.0 GitHub release record on 15 November 2026. For conflicting information, prefer exchange/SEBI circulars and the exact versioned source/release over summaries or this index.
+Last synchronized with the verified 1.8.1 GitHub release record on 3 December 2026. For conflicting information, prefer exchange/SEBI circulars and the exact versioned source/release over summaries or this index.
