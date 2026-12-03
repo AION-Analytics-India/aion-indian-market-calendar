@@ -5,7 +5,15 @@ holidays, intraday phases and selected derivative expiries in India. No API key
 is required. This is not a live exchange-status feed, broker interface, order
 execution service or compliance guarantee. Exchange notices remain authoritative.
 
-## Latest release: 1.8.0 (15 November 2026)
+## Latest release: 1.8.1 (3 December 2026)
+
+The bundled 2026 data now runs to **31 December 2026** (dataset 2026.12.03.1). Until this release
+the range ended on 25 December, the last holiday record, so dates from 26 to 31 December 2026 were
+refused as outside the calendar. No holiday, session or event changed and no 2027 data is
+included. Installs of 1.8.0 that refresh their data already have this range; upgrading matters
+for installs that never refresh. Details: [CHANGELOG](CHANGELOG.md).
+
+## 1.8.0 (15 November 2026)
 
 **Upgrade advisory for users of 1.7.1.** The published 1.8.0 wheel and source
 distribution correct reproducible calendar-answer defects in 1.7.1. In the
@@ -104,9 +112,9 @@ See [build-time evidence and scope](RELEASE_STATUS.md).
 
 ## Covered dates and markets
 
-Version 1.8.0 bundles Indian dataset 2026.11.14, with declared coverage
-**2026-01-01 through 2026-12-25**. No Indian 2027 holiday payload is available
-in this version. Unsupported session/date questions raise, including
+Version 1.8.1 bundles Indian dataset 2026.12.03.1, with declared coverage
+**2026-01-01 through 2026-12-31** (1.8.0 bundled 2026.11.14, ending 2026-12-25).
+No Indian 2027 holiday payload is available in this version. Unsupported session/date questions raise, including
 next-trading-day searches that exhaust coverage. A calculated seasonal time
 extending into another year is not holiday coverage for that year.
 
