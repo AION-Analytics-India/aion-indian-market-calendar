@@ -1,3 +1,18 @@
+# Data 2026.12.03 (data update, no package release)
+
+Published in [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data)
+commit c7ba5ec on 3 December 2026.
+
+- The 2026 data range ended on 25 December, the date of the last holiday record, so the calendar
+  refused every question about 26 to 31 December 2026 as outside its range. The 2026 exchange
+  holiday lists cover the whole year, and the NSE holiday master names no holiday after
+  25 December (trading and clearing, all segments, checked 3 December 2026). The range now ends
+  on 31 December 2026.
+- No holiday, session or event changed. No 2027 data was added; Indian 2027 data remains unsupported.
+- Installs of 1.8.0 adopt this data at their next daily check. No upgrade is needed.
+- The copy bundled inside the 1.8.0 wheel still ends on 25 December. An install that never
+  refreshes (offline, or `AION_IN_CALENDAR_OFFLINE=1`) keeps that range until a later release.
+
 # 1.8.0 - correctness release scope
 
 Publication status/date: [PyPI release files](https://pypi.org/project/aion-indian-market-calendar/1.8.0/).
