@@ -224,7 +224,7 @@ def test_expiry_is_a_trading_day_in_its_segment(cal):
         ("BANKNIFTY", "2026-10-25", "weekly", "no weekly contract"),
         ("BANKEX", "2026-10-25", None, "No sourced expiry rule"),
         ("NIFTY", "2025-08-01", None, "apply from 2025-09-01"),
-        ("NIFTY", "2026-12-28", None, "outside the bundled data range"),
+        ("NIFTY", "2026-12-30", None, "outside the bundled data range"),
     ],
 )
 def test_expiry_refusals(cal, index, day, contract, message):

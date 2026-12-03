@@ -190,7 +190,7 @@ def _manifest_problem(manifest: Any) -> str | None:
         minimum = manifest.get("minimum_client_version")
         if minimum:
             from .software_updates import release_tuple
-            if release_tuple(minimum) > release_tuple("1.8.0"):
+            if release_tuple(minimum) > release_tuple("1.8.1"):
                 return "manifest needs a newer calendar client"
     except (KeyError, AttributeError, TypeError, ValueError):
         return "manifest metadata is invalid"

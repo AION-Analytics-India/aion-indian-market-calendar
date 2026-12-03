@@ -14,7 +14,7 @@ import zipfile
 
 REPO = 'AION-Analytics-India/aion-indian-market-calendar'
 PROJECT = 'aion-indian-market-calendar'
-VERSION = '1.8.0'
+VERSION = '1.8.1'
 ARTIFACT = 'calendar-candidate'
 OS = ('ubuntu-24.04', 'macos-15', 'windows-2022')
 PYTHON = ('3.10', '3.11', '3.12', '3.13', '3.14')
@@ -91,7 +91,7 @@ def validate_gate(run, jobs, artifact, inventory, *, source_sha, wheel_sha, sdis
         raise ValueError('Running workflow differs from approved source')
     if mode not in ('preflight', 'publish'):
         raise ValueError('Unknown publication mode')
-    if mode == 'publish' and (ref != 'refs/tags/v1.8.0' or approval != 'GO CALENDAR 1.8.0 CORRECTNESS ONLY'):
+    if mode == 'publish' and (ref != 'refs/tags/v1.8.1' or approval != 'GO CALENDAR 1.8.1 DATA RANGE ONLY'):
         raise ValueError('Exact tag and founder approval required')
     if run.get('head_sha') != source_sha or run.get('conclusion') != 'success' or run.get('status') != 'completed':
         raise ValueError('Accepted run is not green for approved source')

@@ -451,7 +451,8 @@ def test_out_of_range_dates_are_reported_not_answered_silently(caplog):
     calendar = EventCalendar.bundled(2026)
 
     assert calendar.coverage_start == date(2026, 1, 1)
-    assert calendar.coverage_end == date(2026, 12, 25)
+    assert calendar.coverage_end == date(2026, 12, 31)
+    assert calendar.covers(date(2026, 12, 31))
     assert calendar.covers(date(2026, 11, 8))
     assert not calendar.covers(date(2027, 1, 26))
 

@@ -1,3 +1,18 @@
+# 1.8.1 (2026-12-03): the 2026 range runs to 31 December
+
+- The bundled dataset is now 2026.12.03.1, the same files as
+  [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data) commit 31a1615.
+  Its 2026 range ends on 31 December instead of 25 December, so dates from 26 to 31 December 2026
+  are answered instead of refused. 25 December is the only December 2026 holiday on the NSE
+  holiday master (trading and clearing, all segments, checked 3 December 2026).
+- Every holiday, session and event is the same as in 1.8.0, including the 8 November 2026 Muhurat
+  cash and F&O sessions. No 2027 data is included; dates in 2027 are still refused.
+- The client version used for the data manifest's minimum-version check is 1.8.1.
+- Tests: the range end, the last week of 2026, refusals for early January 2027 and the review date
+  follow the new dataset.
+- Installs of 1.8.0 already receive this data at their next daily check. Upgrading matters for
+  installs that never refresh (offline, or `AION_IN_CALENDAR_OFFLINE=1`).
+
 # Data 2026.12.03 (data update, no package release)
 
 Published in [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data)
@@ -12,6 +27,11 @@ commit c7ba5ec on 3 December 2026.
 - Installs of 1.8.0 adopt this data at their next daily check. No upgrade is needed.
 - The copy bundled inside the 1.8.0 wheel still ends on 25 December. An install that never
   refreshes (offline, or `AION_IN_CALENDAR_OFFLINE=1`) keeps that range until a later release.
+
+- Correction, same day: the first data update (commit c7ba5ec) extended the older published file
+  (2026.11.03), which lacks the 8 November Muhurat cash and F&O session records shipped in 1.8.0.
+  It was replaced within about three hours by commit 31a1615, which is the 1.8.0 bundle with only
+  the range changed. An install that refreshed in between gets the corrected data at its next daily check.
 
 # 1.8.0 - correctness release scope
 

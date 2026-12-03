@@ -13,7 +13,7 @@ def cal():
     return IndiaMarketCalendar.from_json(Path(__file__).parents[1] / 'src/aion_indian_market_calendar/data/holidays_2026.json')
 
 
-@pytest.mark.parametrize('value', ['2026-12-28', '2027-01-26', '2025-12-31'])
+@pytest.mark.parametrize('value', ['2027-01-04', '2027-01-26', '2025-12-31'])
 @pytest.mark.parametrize('method', ['is_trading_day', 'is_market_open', 'is_continuous_trading', 'get_session', 'next_trading_day'])
 def test_every_session_query_refuses_unknown(cal, value, method):
     with pytest.raises(ValueError, match='outside'):
@@ -22,7 +22,16 @@ def test_every_session_query_refuses_unknown(cal, value, method):
 
 def test_next_trading_day_exhausts_known_range(cal):
     with pytest.raises(ValueError, match='outside'):
-        cal.next_trading_day('2026-12-25')
+        cal.next_trading_day('2027-01-01')
+    # next_trading_day is "this day or the next trading day": 31 December 2026 is a trading day.
+    assert cal.next_trading_day('2026-12-31').isoformat() == '2026-12-31'
+
+
+def test_last_week_of_2026_is_answered(cal):
+    # Data 2026.12.03.1: the 2026 lists cover the whole year; 25 December is the only December holiday.
+    assert cal.next_trading_day('2026-12-25').isoformat() == '2026-12-28'
+    assert [cal.is_trading_day(f'2026-12-{d}') for d in (24, 25, 26, 27, 28, 29, 30, 31)] == [
+        True, False, False, False, True, True, True, True]
 
 
 @pytest.mark.parametrize('value', [datetime(2026,10,23,22,tzinfo=timezone.utc), '2026-10-23T22:00:00Z', '2026-10-24T03:30:00+05:30'])
@@ -108,8 +117,9 @@ def test_review_due_is_visible(cal,monkeypatch,tmp_path):
     monkeypatch.setattr(store,'CACHE_DIR',tmp_path)
     store._state.update(loaded=False,data={},source='none',warned=set())
     status=store.status()
-    assert status['review_due'] is True
-    assert status['next_review_date']=='2026-10-01'
+    # Data 2026.12.03.1 manifest (python -m ingest publish): next review 1 October 2027.
+    assert status['next_review_date']=='2027-10-01'
+    assert status['review_due'] is (date.today() >= date(2027, 10, 1))
     assert status['years']==[2026]
 
 

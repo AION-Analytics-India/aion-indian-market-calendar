@@ -1,10 +1,10 @@
 {
   "timezone": "Asia/Kolkata",
-  "version": "2026.11.14",
+  "version": "2026.12.03.1",
   "range": {
     "start": "2026-01-01",
-    "end": "2026-12-25",
-    "note": "Span of bundled event data. Dates outside this range have no holiday records; the previously declared end of 2027-03-24 over-promised, as no 2027 data is bundled."
+    "end": "2026-12-31",
+    "note": "The 2026 exchange holiday lists cover the whole calendar year, so a 2026 date with no holiday record is a trading day (weekends excepted). Until 2026-12-03 this range ended at 2026-12-25, the date of the last holiday record, which made every question about 26-31 December 2026 fail as 'outside the bundled calendar range' although the 2026 lists name no holiday on those dates. Checked on 2026-12-03 against the NSE holiday master (trading and clearing, all segments): the only December 2026 holiday is 25 December. No 2027 data is in this file."
   },
   "events": [
     {
@@ -3813,7 +3813,7 @@
         "close": "15:30:00",
         "until": "2026-08-02"
       },
-      "note": "The equity derivatives segment operates up to 15:40 (para 4.2.3) \u2014 10 minutes after the CAS order entry period closes. Index derivatives have no auction and trade continuously to 15:40. Dynamic price-band flexing for stock futures does not apply 15:15-15:40 (para 4.4.2).",
+      "note": "The equity derivatives segment operates up to 15:40 (para 4.2.3) — 10 minutes after the CAS order entry period closes. Index derivatives have no auction and trade continuously to 15:40. Dynamic price-band flexing for stock futures does not apply 15:15-15:40 (para 4.4.2).",
       "source": "SEBI HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 dated 2026-01-16",
       "revised_from_2026_12_07": {
         "effective_from": "2026-12-07",
@@ -4219,7 +4219,7 @@
         "close": "15:30:00",
         "until": "2026-08-02"
       },
-      "note": "The equity derivatives segment operates up to 15:40 (para 4.2.3) \u2014 10 minutes after the CAS order entry period closes. Index derivatives have no auction and trade continuously to 15:40. Dynamic price-band flexing for stock futures does not apply 15:15-15:40 (para 4.4.2).",
+      "note": "The equity derivatives segment operates up to 15:40 (para 4.2.3) — 10 minutes after the CAS order entry period closes. Index derivatives have no auction and trade continuously to 15:40. Dynamic price-band flexing for stock futures does not apply 15:15-15:40 (para 4.4.2).",
       "source": "SEBI HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 dated 2026-01-16",
       "revised_from_2026_12_07": {
         "effective_from": "2026-12-07",
@@ -4451,6 +4451,10 @@
     {
       "at": "2026-11-14",
       "change": "Candidate only: represent NSE CMTR/76941 cash phases and FAOP/76940 F&O special session. Coverage remains 2026 only."
+    },
+    {
+      "at": "2026-12-03",
+      "change": "range.end 2026-12-25 -> 2026-12-31 (whole-year 2026 lists; NSE holiday master checked 2026-12-03). Base is the dataset bundled in 1.8.0 (2026.11.14, including the 8 Nov Muhurat CAS and F&O sessions). Events unchanged."
     }
   ]
 }
