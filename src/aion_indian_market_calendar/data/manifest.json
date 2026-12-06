@@ -5,7 +5,7 @@
   },
   "last_updated": "2026-12-03T03:59:12+00:00",
   "next_review_date": "2027-10-01",
-  "note": "Every file must verify against its hash before any is adopted. A partial adoption is how a 105-byte delta overwrote a 117 KB taxonomy on 2026-06-26.",
+  "note": "Every file must verify against its hash before any is adopted. A partial adoption is how a 105-byte delta overwrote a larger data file on 2026-06-26.",
   "schema_version": 1,
   "source": "https://github.com/AION-Analytics-India/aion-market-calendar-data",
   "years": [

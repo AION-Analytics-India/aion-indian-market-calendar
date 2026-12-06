@@ -1,13 +1,13 @@
 """The 2026-06-26 incident, reproduced and rejected.
 
 What happened: a refresh with no integrity check wrote a 105-byte live-events
-delta -- ``{version, events, deleted_ids}`` -- over a 117 KB calibrated taxonomy
-file, wiping a production sector engine.
+delta -- ``{version, events, deleted_ids}`` -- over a larger data file used by
+another component, overwriting it.
 
 The guard added at the time checked a size floor and four required top-level
 keys. That stops *that* payload. It does not stop a correctly-shaped but wrong
 file, and it is not integrity verification: it asks "does this look roughly like
-a taxonomy" rather than "is this the file the maintainer signed".
+the expected file" rather than "is this the file the maintainer signed".
 
 These tests assert both layers. The hash is the primary guard and rejects any
 substitution; the structural check is kept as a second line because defence that

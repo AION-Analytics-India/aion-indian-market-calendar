@@ -32,31 +32,31 @@ logger = logging.getLogger(__name__)
 #: may carry more after a refresh.
 _DEFAULT_DATA_YEAR = 2026
 
-# ── Taxonomy write guard (incident 2026-06-26) ──────────────────────────────
+# ── Legacy data-file write guard (incident 2026-06-26) ──────────────────────
 _TAXONOMY_REQUIRED_KEYS = ("metadata", "config", "sectors", "categories")
-_TAXONOMY_MIN_BYTES = 10 * 1024  # a real taxonomy is ~117 KB
+_TAXONOMY_MIN_BYTES = 10 * 1024  # size floor for the expected legacy data file
 
 
 def _assert_payload_is_taxonomy(name: str, payload: bytes) -> None:
-    """Fail loudly if *payload* is not structurally the taxonomy file.
+    """Fail loudly if *payload* is not structurally the expected legacy data file.
 
     On 2026-06-26 a hash-less refresh wrote a 105-byte live-events delta
-    ({version, events, deleted_ids}) over taxonomy_india_v2_calibrated.yaml,
-    wiping the IMI sector engine. Validated without a YAML dependency: a size
-    floor plus the four required top-level keys must appear as top-level mappings.
+    ({version, events, deleted_ids}) over a larger data file used by another
+    component. Validated without a YAML dependency: a size floor plus the
+    required top-level keys must appear as top-level mappings.
     """
     if len(payload) < _TAXONOMY_MIN_BYTES:
         raise ValueError(
             f"Refusing to write {name}: payload only {len(payload)} bytes "
-            f"(< {_TAXONOMY_MIN_BYTES}); a real taxonomy is ~117 KB — looks like a "
-            "live-events delta or error page, not a taxonomy (incident 2026-06-26)."
+            f"(< {_TAXONOMY_MIN_BYTES}); this looks like a live-events delta or "
+            "error page, not the expected data file (incident 2026-06-26)."
         )
     text = payload.decode("utf-8", errors="replace")
     missing = [k for k in _TAXONOMY_REQUIRED_KEYS if not re.search(rf"(?m)^{k}\s*:", text)]
     if missing:
         raise ValueError(
-            f"Refusing to write {name}: payload missing required taxonomy top-level "
-            f"keys {missing}. Refusing to clobber the taxonomy with non-taxonomy "
+            f"Refusing to write {name}: payload missing required top-level "
+            f"keys {missing}. Refusing to overwrite the data file with unexpected "
             "content (incident 2026-06-26)."
         )
 
@@ -903,7 +903,7 @@ class IndiaMarketCalendar:
             # verified decided whether to be verified, and omitting the field
             # was enough to skip it entirely -- which is exactly how the
             # 2026-06-26 incident happened: a manifest with no sha256 wrote a
-            # 105-byte delta over a 117 KB taxonomy and wiped the sector engine.
+            # 105-byte delta over a larger data file used by another component.
             #
             # The structural guard added at the time covered one filename. Any
             # other .yaml with no hash was written unverified.

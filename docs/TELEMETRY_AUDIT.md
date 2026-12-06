@@ -115,9 +115,9 @@ July**, which is the thing users actually rely on.
 
 ## Related finding: the 2026-06-26 incident
 
-`calendar.py:37` records that a hash-less refresh wrote a 105-byte live-events
-delta over `taxonomy_india_v2_calibrated.yaml`, wiping the IMI sector engine. The
-fix was a structural guard — a size floor plus four required top-level keys.
+`calendar.py` records that a hash-less refresh wrote a 105-byte live-events
+delta over a larger data file used by another component. The fix was a
+structural guard — a size floor plus required top-level keys.
 
 That guard stops *that* payload. It does not stop a correctly-shaped but wrong
 file, and it is not integrity verification. The 1.4.0 fix is SHA-256 per file

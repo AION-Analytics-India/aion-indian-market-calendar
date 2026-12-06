@@ -64,15 +64,15 @@ def load_live_payload(path: str | Path) -> dict[str, Any]:
 def save_live_payload(path: str | Path, payload: dict[str, Any]) -> None:
     live_path = Path(path)
     # ── Collision guard (incident 2026-06-26) ───────────────────────────────
-    # The live-events delta must NEVER be written to the IMI taxonomy file. On
-    # 2026-06-26 an events delta ({version, events, deleted_ids}) landed on
-    # taxonomy_india_v2_calibrated.yaml and wiped the sector engine. Fail loudly
-    # rather than silently clobber the taxonomy.
+    # The live-events delta must NEVER be written over the protected legacy data
+    # file named below. On 2026-06-26 an events delta ({version, events,
+    # deleted_ids}) landed on that file and overwrote it. Fail loudly rather
+    # than silently overwrite it.
     if live_path.name == "taxonomy_india_v2_calibrated.yaml":
         raise ValueError(
-            "save_live_payload refused: destination is the IMI taxonomy file "
+            "save_live_payload refused: destination is a protected data file "
             f"({live_path}). The live-events delta must go to live_cache.json / the "
-            "dedicated overrides path, never the taxonomy (incident 2026-06-26)."
+            "dedicated overrides path, never that file (incident 2026-06-26)."
         )
     live_path.write_text(json.dumps(payload, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
 

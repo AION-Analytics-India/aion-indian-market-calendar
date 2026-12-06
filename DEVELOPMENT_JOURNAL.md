@@ -125,3 +125,8 @@ Final native run43619699929 found an actual Windows3.13 concurrent refresh failu
 ## 2026-11-16 - public documentation closure
 
 Verified the published 1.8.0 registry record and current canonical README. Corrected stale release/coverage wording in SITE_MAP.md and added docs/PUBLICATION_STATUS_20261116.md. Preserved original candidate journals and immutable release artifacts. Provider readback and remaining description-metadata limits are documented separately from code validation. NO_MAP_IMPACT runtime: no code, data, updater activation or deployment topology changed; documentation ownership and proof are mapped.
+
+
+## 2026-12-06 - remove another product's internal file details from comments and messages
+
+Owner-authorized public-surface remediation ("make sure no methodologies of any repo is exposed"). Comments, docstrings, error-message text, the docs/TELEMETRY_AUDIT.md note, two CHANGELOG sentences and the free-text `note` field of the bundled and fixture manifests no longer describe another AION product's data file (its size, name in prose, or role). Functional code is unchanged: the legacy filename literal and the required-key tuple used by the retired guard remain, because changing them would change behavior and needs a release decision. Tests: 323 passed offline (scratch venv with `.[test,updates]`). No PyPI release; the 1.8.1 wheel keeps the old text until the next release (owner decision). NO_MAP_IMPACT: no file added, removed or renamed; no dependency, data or runtime behavior changed.

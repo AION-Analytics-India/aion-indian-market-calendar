@@ -385,8 +385,8 @@ Found while auditing the removal above. The taxonomy manifesto path checked a
 file's SHA-256 **only if the manifest supplied one**: `if expected_hash and ...`.
 Omit the field and verification was skipped entirely. The thing being verified
 decided whether to be verified — and that is precisely the route the 2026-06-26
-incident took, a manifest with no `sha256` writing a 105-byte delta over a 117 KB
-taxonomy. The structural guard added at the time covered a single filename; any
+incident took, a manifest with no `sha256` writing a 105-byte delta over a larger
+data file. The structural guard added at the time covered a single filename; any
 other `.yaml` without a hash was written unverified.
 
 A missing hash is now a refusal. Writes are also deferred until every file in
@@ -470,7 +470,7 @@ day. A new closure reaches you without a release.
 ### Security — hash verification and atomic swap
 
 On **2026-06-26** a refresh with no integrity check wrote a 105-byte delta over a
-117 KB calibrated data file and wiped a production component. The guard added at
+larger data file and overwrote it. The guard added at
 the time checked a size floor and a few required keys, which stops that exact
 payload and nothing else.
 
