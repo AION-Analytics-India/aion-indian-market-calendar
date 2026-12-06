@@ -5,110 +5,56 @@ holidays, intraday phases and selected derivative expiries in India. No API key
 is required. This is not a live exchange-status feed, broker interface, order
 execution service or compliance guarantee. Exchange notices remain authoritative.
 
-## Latest release: 1.8.1 (3 December 2026)
-
-The bundled 2026 data now runs to **31 December 2026** (dataset 2026.12.03.1). Until this release
-the range ended on 25 December, the last holiday record, so dates from 26 to 31 December 2026 were
-refused as outside the calendar. No holiday, session or event changed and no 2027 data is
-included. Installs of 1.8.0 that refresh their data already have this range; upgrading matters
-for installs that never refresh. Details: [CHANGELOG](CHANGELOG.md).
-
-## 1.8.0 (15 November 2026)
-
-**Upgrade advisory for users of 1.7.1.** The published 1.8.0 wheel and source
-distribution correct reproducible calendar-answer defects in 1.7.1. In the
-Python environment that actually runs your application, use:
+## Install
 
 ```bash
-python -m pip install --upgrade aion-indian-market-calendar
-python -c "import importlib.metadata as m; print(m.version('aion-indian-market-calendar'))"
+python -m pip install aion-indian-market-calendar
 ```
 
-Re-run your own schedule-critical checks and review the
-[nine-case correction advisory](docs/CORRECTNESS_ADVISORY_1_8_0.md).
-The [1.8.0 GitHub release](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.0)
-and [PyPI 1.8.0](https://pypi.org/project/aion-indian-market-calendar/1.8.0/)
-give the publication and exact artifacts.
+No API key, account or network connection is needed: the calendar data ships inside the package.
+Python 3.10 to 3.14. Current release 1.8.1 covers **1 January to 31 December 2026**; 2027 data is not
+yet included, and a date outside the covered range raises `ValueError` instead of guessing.
 
-| 1.8.0 change | Why it matters |
-| --- | --- |
-| Unsupported dates and incomplete calendar coverage fail closed | An unknown future trading date is not silently treated as open |
-| Timezone-aware timestamps are normalized to IST before selecting the calendar date | Cross-timezone calls no longer silently choose the wrong Indian trading day |
-| Continuous trading, closing auction and confirmed NSE Muhurat windows are distinguished | A session being active does not imply normal continuous order matching |
-| Verified data refresh is visible to already-loaded calendar readers | Accepted exchange updates do not require a new Python wheel |
-| NSE CDS INR-pair hours and holidays remain distinct from NSE equity | `USDINR`, `EURINR`, `GBPINR` and `JPYINR`: **09:00-17:00 IST** on applicable sessions |
+## Quick start
 
-**How users hear about releases:** GitHub release subscribers and consumers of the
-[PyPI releases RSS feed](https://pypi.org/rss/project/aion-indian-market-calendar/releases.xml)
-can follow announcements. PyPI/pip cannot push a message to every previous
-installer. A 1.7.1 install cannot acquire the new software-update checker
-retroactively. Normal `pip install` does not activate unattended code updates.
-Version 1.8.0 provides tested but **not production-activated** opt-in updater
-components; they are not a promise of automatic upgrades on ordinary pip
-environments.
+```python
+from aion_indian_market_calendar import (IndiaMarketCalendar, get_market_phase,
+    is_trading_day, is_settlement_day, get_expiry_day)
 
-## Install or manually upgrade
+cal = IndiaMarketCalendar.bundled(2026)
 
-```bash
-python -m pip install --upgrade aion-indian-market-calendar
+get_market_phase("2026-11-08T14:30:00+05:30", "NSE", calendar=cal)  # 'MUHURAT_TRADING' (Diwali, a Sunday)
+get_market_phase("2026-07-08T23:40:00+05:30", "MCX", calendar=cal)  # 'CLOSED': MCX closes 23:30 in US summer time
+get_market_phase("2026-12-08T23:40:00+05:30", "MCX", calendar=cal)  # 'CONTINUOUS': 23:55 close in winter
+is_trading_day("2026-04-01", calendar=cal)                          # True: equities trade
+is_settlement_day("2026-04-01", calendar=cal)                       # False: settlement holiday
+cal.is_market_open("2026-04-01T10:00:00+05:30", market="CDS")       # False: currency derivatives holiday
+get_expiry_day("NIFTY", "2026-12-07", calendar=cal)                 # datetime.date(2026, 12, 8): weekly, Tuesday
 ```
 
-**Version 1.8.0 was published on 15 November 2026.** See
-[PyPI's release files](https://pypi.org/project/aion-indian-market-calendar/1.8.0/)
-and the [GitHub release record](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.0)
-for the published artifact identities.
-Use the Python interpreter that runs your application; restart/retest that
-application under your own deployment procedure after upgrading.
+Every result above was produced by release 1.8.1 with `AION_IN_CALENDAR_OFFLINE=1` set.
 
-[Canonical source](https://github.com/AION-Analytics-India/aion-indian-market-calendar),
-[release history](CHANGELOG.md), [correction advisory](docs/CORRECTNESS_ADVISORY_1_8_0.md),
-[product page](https://aionanalytics.in/open-source/indian-market-calendar),
-[shared data](https://github.com/AION-Analytics-India/aion-market-calendar-data),
-[LLM discovery index](llms.txt), [upgrade-notification tracking](https://github.com/AION-Analytics-India/aion-indian-market-calendar/issues/7)
-and [issues](https://github.com/AION-Analytics-India/aion-indian-market-calendar/issues).
-No AION API key is required. MIT licensed.
+## When to use this package instead of a general exchange calendar
 
-## Important correction for earlier versions - 14 November 2026
+If you only need NSE or BSE cash-market holidays, the general packages
+[pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) and
+[exchange_calendars](https://github.com/gerrymanoim/exchange_calendars) are good choices. This
+package covers the Indian schedules they do not. Checked on 6 December 2026 against
+pandas_market_calendars 5.7.0 and exchange_calendars 4.13.4:
 
-Independent checks reproduced correctness defects in the published **1.7.1**
-wheel: some uncovered dates returned assumed trading answers, aware date helpers
-could select the wrong IST date, and some continuous-session/Muhurat and
-loaded-data-refresh answers were incorrect. We apologize for these errors and
-the uncertainty they can cause developers.
+| Question | This package | pandas_market_calendars / exchange_calendars |
+| --- | --- | --- |
+| NSE and BSE cash trading days | Yes | Yes |
+| MCX commodity hours, which change with US daylight saving | Yes | No MCX calendar |
+| NSE currency derivatives (USDINR and others), with their own holidays | Yes | No currency-derivatives calendar |
+| Muhurat session on 8 November 2026, a Sunday | Yes | No. pandas_market_calendars models weekday Muhurat sessions and documents that weekend ones cannot be represented |
+| Settlement holidays that differ from trading days | Yes | No |
+| Weekly and monthly index expiry days, moved for holidays | Yes | No |
+| Pre-open, continuous, closing auction and post-close phases | Yes, including the 7 December 2026 SEBI change | Session open and close only |
+| Calendar updates without a new package release | Yes, hash-checked data refresh, or fully offline | Updated by new package releases |
 
-For example, the 1.7.1 class helper returned `True` for an unsupported
-`2027-01-26T10:00:00+05:30` market-open query. Version 1.8.0 raises `ValueError`
-for that unknown date. It does **not** add 2027 calendar coverage. The
-[dated advisory and nine-case before/after matrix](docs/CORRECTNESS_ADVISORY_1_8_0.md)
-identify the tested affected version, exact inputs, verified corrections and
-limits. Earlier versions have not been independently established as affected by
-these same nine cases. No live trade or loss is inferred from the package tests.
-
-A current holiday cache does not repair Python-code defects. Existing users
-must manually upgrade the environment used by their application, confirm the
-installed version and retest schedule-critical behavior against exchange notices.
-Yanking a release does not uninstall it; exact pins/lockfiles may still select it.
-
-```bash
-python -c "import importlib.metadata as m; print(m.version('aion-indian-market-calendar'))"
-```
-
-## Platforms and release scope
-
-| Capability | macOS | Linux | Windows |
-| --- | --- | --- | --- |
-| Calendar library, Python 3.10-3.14 | Native wheel/sdist checks | Native wheel/sdist checks | Windows Server 2022 x64; plus Windows 11 ARM64 with x64 Python 3.11.9 (wheel and sdist) |
-| Optional managed-updater lifecycle | launchd tested in isolation | User systemd tested in isolation | Task Scheduler 17/17 on Server 2022 x64 and Windows 11 ARM64/x64 Python; rollout paused |
-| Production automatic code installation | Not activated | Not activated | Paused; not activated |
-
-One universal wheel serves these tested library platforms. Python 3.9 is
-unsupported. Linux managed setup requires working `venv`/`ensurepip`; it refuses
-an installation missing those facilities. Native Windows 11 x64 desktop, Windows 10 x64 desktop, ordinary-user
-consumer acceptance and real reboot/logon persistence remain unverified.
-The Windows 11 runner used ARM64 hardware and an x64 Python interpreter; that is
-not native x64 desktop acceptance. These optional-updater gates do not negate
-the separately tested calendar library corrections.
-See [build-time evidence and scope](RELEASE_STATUS.md).
+For Lithuanian and other EU venues, see the companion package
+[aion-lithuanian-market-calendar](https://github.com/AION-Analytics-India/aion-lithuanian-market-calendar).
 
 ## Covered dates and markets
 
@@ -209,6 +155,52 @@ The caller remains responsible for completeness of custom records.
 `holidays(year=...)` is a list for the covered portion, not a claim of a full
 calendar year. `covers()` reports the precise interval.
 
+## Benefits, use cases and scope
+
+- **Indian exchange session validation:** NSE, BSE, MCX and supported NSE CDS
+  INR pairs, with market-specific holidays and effective-dated timing rules.
+- **Trading is not settlement:** NSE Clearing settlement dates and CDS holidays
+  cannot be inferred from cash-equity trading status.
+- **Intraday-aware scheduling:** Separate pre-open, continuous trading,
+  closing auction, post-close and confirmed special sessions.
+- **Reproducible research:** Exchange-specific historical checks with explicit
+  timezone conversion and known coverage; useful for backtests, event
+  intelligence, data pipelines, Python fintech applications and algo-trading
+  risk gates.
+- **Offline operation:** A bundled verified dataset works without a hosted API,
+  user account or subscription; compatible verified datasets can refresh without
+  a package rebuild when network use is permitted.
+
+**Not included:** live exchange halt detection, broker connectivity, order
+execution, symbol-to-segment or contract master, individual derivatives-contract
+cutoff verification, BSE CDS, cross-currency contracts, per-contract MCX
+agricultural hours, guaranteed coverage beyond verified official sources or
+automatic upgrades of arbitrary Python environments.
+
+**Developer discovery:** Indian market calendar Python; NSE market timings;
+NSE trading holidays; BSE market calendar; MCX commodity session calendar;
+NSE currency derivatives CDS 09:00-17:00 IST; USDINR market hours; NIFTY
+expiry calendar; Indian market settlement calendar; Muhurat trading session;
+closing auction session CAS; Indian stock market holiday API; Python trading
+session validator; DST-aware MCX market hours; offline market calendar.
+
+## Platforms and release scope
+
+| Capability | macOS | Linux | Windows |
+| --- | --- | --- | --- |
+| Calendar library, Python 3.10-3.14 | Native wheel/sdist checks | Native wheel/sdist checks | Windows Server 2022 x64; plus Windows 11 ARM64 with x64 Python 3.11.9 (wheel and sdist) |
+| Optional managed-updater lifecycle | launchd tested in isolation | User systemd tested in isolation | Task Scheduler 17/17 on Server 2022 x64 and Windows 11 ARM64/x64 Python; rollout paused |
+| Production automatic code installation | Not activated | Not activated | Paused; not activated |
+
+One universal wheel serves these tested library platforms. Python 3.9 is
+unsupported. Linux managed setup requires working `venv`/`ensurepip`; it refuses
+an installation missing those facilities. Native Windows 11 x64 desktop, Windows 10 x64 desktop, ordinary-user
+consumer acceptance and real reboot/logon persistence remain unverified.
+The Windows 11 runner used ARM64 hardware and an x64 Python interpreter; that is
+not native x64 desktop acceptance. These optional-updater gates do not negate
+the separately tested calendar library corrections.
+See [build-time evidence and scope](RELEASE_STATUS.md).
+
 ## Architecture: official announcements to calendar answers
 
 This is an **exchange-announcement-driven calendar**, not a static list of
@@ -262,35 +254,6 @@ Windows desktop gates are open. See
 [update contract](docs/UPDATE_CONTRACT.md) and
 [release scope](RELEASE_STATUS.md).
 
-## Benefits, use cases and scope
-
-- **Indian exchange session validation:** NSE, BSE, MCX and supported NSE CDS
-  INR pairs, with market-specific holidays and effective-dated timing rules.
-- **Trading is not settlement:** NSE Clearing settlement dates and CDS holidays
-  cannot be inferred from cash-equity trading status.
-- **Intraday-aware scheduling:** Separate pre-open, continuous trading,
-  closing auction, post-close and confirmed special sessions.
-- **Reproducible research:** Exchange-specific historical checks with explicit
-  timezone conversion and known coverage; useful for backtests, event
-  intelligence, data pipelines, Python fintech applications and algo-trading
-  risk gates.
-- **Offline operation:** A bundled verified dataset works without a hosted API,
-  user account or subscription; compatible verified datasets can refresh without
-  a package rebuild when network use is permitted.
-
-**Not included:** live exchange halt detection, broker connectivity, order
-execution, symbol-to-segment or contract master, individual derivatives-contract
-cutoff verification, BSE CDS, cross-currency contracts, per-contract MCX
-agricultural hours, guaranteed coverage beyond verified official sources or
-automatic upgrades of arbitrary Python environments.
-
-**Developer discovery:** Indian market calendar Python; NSE market timings;
-NSE trading holidays; BSE market calendar; MCX commodity session calendar;
-NSE currency derivatives CDS 09:00-17:00 IST; USDINR market hours; NIFTY
-expiry calendar; Indian market settlement calendar; Muhurat trading session;
-closing auction session CAS; Indian stock market holiday API; Python trading
-session validator; DST-aware MCX market hours; offline market calendar.
-
 ## Calendar data refresh and Python software updates
 
 **Calendar data:** ordinary online loads may check compatible approved public
@@ -320,6 +283,96 @@ External PyPI users need their own authorized package automation. The managed
 lifecycle is experimental and not currently production-activated. AION-protected deployments require
 their independently approved controller and cannot use customer-mode admission. **Existing 1.7.1 installations cannot retroactively gain it.**
 See [the complete update contract](docs/UPDATE_CONTRACT.md).
+
+## Release notes, corrections and upgrade advice
+
+### Latest release: 1.8.1 (3 December 2026)
+
+The bundled 2026 data now runs to **31 December 2026** (dataset 2026.12.03.1). Until this release
+the range ended on 25 December, the last holiday record, so dates from 26 to 31 December 2026 were
+refused as outside the calendar. No holiday, session or event changed and no 2027 data is
+included. Installs of 1.8.0 that refresh their data already have this range; upgrading matters
+for installs that never refresh. Details: [CHANGELOG](CHANGELOG.md).
+
+### 1.8.0 (15 November 2026)
+
+**Upgrade advisory for users of 1.7.1.** The published 1.8.0 wheel and source
+distribution correct reproducible calendar-answer defects in 1.7.1. In the
+Python environment that actually runs your application, use:
+
+```bash
+python -m pip install --upgrade aion-indian-market-calendar
+python -c "import importlib.metadata as m; print(m.version('aion-indian-market-calendar'))"
+```
+
+Re-run your own schedule-critical checks and review the
+[nine-case correction advisory](docs/CORRECTNESS_ADVISORY_1_8_0.md).
+The [1.8.0 GitHub release](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.0)
+and [PyPI 1.8.0](https://pypi.org/project/aion-indian-market-calendar/1.8.0/)
+give the publication and exact artifacts.
+
+| 1.8.0 change | Why it matters |
+| --- | --- |
+| Unsupported dates and incomplete calendar coverage fail closed | An unknown future trading date is not silently treated as open |
+| Timezone-aware timestamps are normalized to IST before selecting the calendar date | Cross-timezone calls no longer silently choose the wrong Indian trading day |
+| Continuous trading, closing auction and confirmed NSE Muhurat windows are distinguished | A session being active does not imply normal continuous order matching |
+| Verified data refresh is visible to already-loaded calendar readers | Accepted exchange updates do not require a new Python wheel |
+| NSE CDS INR-pair hours and holidays remain distinct from NSE equity | `USDINR`, `EURINR`, `GBPINR` and `JPYINR`: **09:00-17:00 IST** on applicable sessions |
+
+**How users hear about releases:** GitHub release subscribers and consumers of the
+[PyPI releases RSS feed](https://pypi.org/rss/project/aion-indian-market-calendar/releases.xml)
+can follow announcements. PyPI/pip cannot push a message to every previous
+installer. A 1.7.1 install cannot acquire the new software-update checker
+retroactively. Normal `pip install` does not activate unattended code updates.
+Version 1.8.0 provides tested but **not production-activated** opt-in updater
+components; they are not a promise of automatic upgrades on ordinary pip
+environments.
+
+### Install or manually upgrade
+
+```bash
+python -m pip install --upgrade aion-indian-market-calendar
+```
+
+**Version 1.8.0 was published on 15 November 2026.** See
+[PyPI's release files](https://pypi.org/project/aion-indian-market-calendar/1.8.0/)
+and the [GitHub release record](https://github.com/AION-Analytics-India/aion-indian-market-calendar/releases/tag/v1.8.0)
+for the published artifact identities.
+Use the Python interpreter that runs your application; restart/retest that
+application under your own deployment procedure after upgrading.
+
+[Canonical source](https://github.com/AION-Analytics-India/aion-indian-market-calendar),
+[release history](CHANGELOG.md), [correction advisory](docs/CORRECTNESS_ADVISORY_1_8_0.md),
+[product page](https://aionanalytics.in/open-source/indian-market-calendar),
+[shared data](https://github.com/AION-Analytics-India/aion-market-calendar-data),
+[LLM discovery index](llms.txt), [upgrade-notification tracking](https://github.com/AION-Analytics-India/aion-indian-market-calendar/issues/7)
+and [issues](https://github.com/AION-Analytics-India/aion-indian-market-calendar/issues).
+No AION API key is required. MIT licensed.
+
+### Important correction for earlier versions - 14 November 2026
+
+Independent checks reproduced correctness defects in the published **1.7.1**
+wheel: some uncovered dates returned assumed trading answers, aware date helpers
+could select the wrong IST date, and some continuous-session/Muhurat and
+loaded-data-refresh answers were incorrect. We apologize for these errors and
+the uncertainty they can cause developers.
+
+For example, the 1.7.1 class helper returned `True` for an unsupported
+`2027-01-26T10:00:00+05:30` market-open query. Version 1.8.0 raises `ValueError`
+for that unknown date. It does **not** add 2027 calendar coverage. The
+[dated advisory and nine-case before/after matrix](docs/CORRECTNESS_ADVISORY_1_8_0.md)
+identify the tested affected version, exact inputs, verified corrections and
+limits. Earlier versions have not been independently established as affected by
+these same nine cases. No live trade or loss is inferred from the package tests.
+
+A current holiday cache does not repair Python-code defects. Existing users
+must manually upgrade the environment used by their application, confirm the
+installed version and retest schedule-critical behavior against exchange notices.
+Yanking a release does not uninstall it; exact pins/lockfiles may still select it.
+
+```bash
+python -c "import importlib.metadata as m; print(m.version('aion-indian-market-calendar'))"
+```
 
 ## Safety, history and license
 
