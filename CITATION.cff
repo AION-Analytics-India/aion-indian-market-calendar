@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "aion-indian-market-calendar"
+abstract: "Indian market calendar for Python: trading days, sessions and holidays for NSE, BSE, MCX and currency derivatives. Bundled checks work offline."
+authors:
+  - name: "AION Analytics"
+version: "1.8.1"
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/AION-Analytics-India/aion-indian-market-calendar"
+url: "https://aionanalytics.in/open-source/indian-market-calendar"

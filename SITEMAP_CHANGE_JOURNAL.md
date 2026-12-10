@@ -125,3 +125,5 @@ CAL-STORE native error boundary corrected without changing store topology, rule/
 
 
 2026-11-16: CAL-PUBLIC-DOCS publication evidence added at docs/PUBLICATION_STATUS_20261116.md; current release status in SITE_MAP.md reconciled to live PyPI. Historical release/candidate evidence retained. No runtime component, API, data-flow edge or automatic installer activated.
+
+2026-12-10: CITATION.cff added under CAL-DOCS (version 1.8.1, released 2026-12-03 per PyPI; MIT; author AION Analytics; validated with cffconvert 2.0.0 against schema 1.2.0). Documentation metadata only; no runtime component, API, data flow or release changed.

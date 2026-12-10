@@ -21,7 +21,7 @@ automatic software installation remains disabled. Paths are repository-relative.
 | CAL-TESTS | tests/ | Original suite, lifecycle and concurrency tests; release repairs and updater contract tests. Fixture snapshots dataset_2026_10_18 and dataset_2026_11_03 are immutable historical inputs. |
 | CAL-PACKAGE | pyproject.toml, MANIFEST.in | MIT, Python >=3.10, pytz/tzdata; tested PEP639 floor setuptools >=77.0.3. Complete tests/fixtures in sdist. |
 | CAL-RELEASE | .github/workflows/publish.yml, scripts/ | Manual preflight/publish, approved source/run/artifact hashes; no automatic tag upload or rebuild; publication requires exact tag and founder GO. |
-| CAL-DOCS | README.md, docs/UPDATE_CONTRACT.md, docs/tutorials/, examples/ | Published 1.8.0 behavior and separate experimental update contract, source examples. CHANGELOG.md and docs/TELEMETRY_AUDIT.md preserve history. |
+| CAL-DOCS | README.md, docs/UPDATE_CONTRACT.md, docs/tutorials/, examples/ | Published 1.8.0 behavior and separate experimental update contract, source examples. CHANGELOG.md and docs/TELEMETRY_AUDIT.md preserve history.CITATION.cff (added 10 December 2026) gives citation metadata for the latest PyPI release, 1.8.1. |
 | CAL-RECORDS | DEVELOPMENT_JOURNAL.md, JOURNAL_AGENT_MISTAKES.md, NEVER_DO_AGAIN.md, SITEMAP_CHANGE_JOURNAL.md | Distinct engineering, actual mistakes, prevention and architecture histories. |
 
 ## Data flow
