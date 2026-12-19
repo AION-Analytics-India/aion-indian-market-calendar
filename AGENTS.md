@@ -19,6 +19,7 @@ currency derivatives). It is maintained by AION Analytics.
 2. **Update on Change:** Any time you add a new script, modify a core dependency, or deprecate a file, you must update the `SITE_MAP.md` in the same commit/session.
 3. **No Scattered Debris:** Never create ad-hoc scripts in the root directory. All new scripts must go into the appropriate `scripts/` or `src/` subdirectory.
 4. **Cross-Repo Reading:** You may only read files from another AION repo if the dependency is explicitly documented in your repo's `SITE_MAP.md`.
+5. **SITE_MAP Synchronization:** Every commit (in a repository without git, every change session) that adds, removes, renames, or changes the dependency of a file/folder MUST include an update to the repository's `SITE_MAP.md`. No code change is complete without a map update. (Added 2026-10-27, owner instruction.)
 
 ## Rules specific to this package
 
@@ -48,6 +49,10 @@ currency derivatives). It is maintained by AION Analytics.
   Dated note, 25 October 2026: the founder granted a one-time exception to this rule for release
   1.6.0, which was uploaded to PyPI from a maintainer's machine with twine, because the publish
   workflow has never run in this repository. The rule stands for later releases.
+  Dated note, 2 November 2026: on the founder's written instruction, release 1.7.1 was uploaded to PyPI
+  with twine from a maintainer's machine, after a byte comparison of the wheel against the tag. The tag
+  workflow ran at the same time, passed its checks and stopped at the upload with "File already exists".
+  The rule stands for later releases.
 - **Nothing private.** No credentials, no internal paths, no server details, nothing about systems
   outside this repository.
 
