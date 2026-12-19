@@ -1,0 +1,8 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AION Indian Market Calendar",
+  "description": "Python trading calendar for NSE, BSE, MCX and Indian currency derivatives: trading days, settlement holidays, intraday phases, expiries",
+  "folders": ["docs", "examples"],
+  "excludeFolders": ["tests", "scripts", "dist"],
+  "rules": ["Call the helpers with a timezone-aware datetime in Asia/Kolkata", "A date outside the covered years raises ValueError: never replace it with a weekday guess"]
+}
