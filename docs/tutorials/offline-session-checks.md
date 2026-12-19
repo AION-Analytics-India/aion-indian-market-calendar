@@ -2,10 +2,8 @@
 
 A session-aware application needs more than a weekday check. Start with a named market segment, a timestamp carrying its timezone, and a known data-coverage interval. The public package supplies the session-checking interface; this example deliberately runs offline. [Package and usage](https://pypi.org/project/aion-indian-market-calendar/).
 
-This tutorial targets source version1.8.0. Verify its actual availability on
-[PyPI](https://pypi.org/project/aion-indian-market-calendar/1.8.0/) first; this
-source document alone does not establish publication. Upgrade the interpreter
-used by your application after the replacement is available:
+This tutorial needs version 1.8.1 or later, whose bundled 2026 data runs to
+31 December. Upgrade the interpreter used by your application:
 
 ```sh
 python -m pip install --upgrade aion-indian-market-calendar
@@ -16,7 +14,7 @@ The distribution declares Python >=3.10. This example was tested with Python 3.1
 Save the following as `offline_session_checks.py` and run `python examples/offline_session_checks.py`. Set the cache to a writable local directory before importing. The explicit offline flag prevents the package's normal public-data refresh. Offline results cannot include subsequently announced closures. [Offline configuration](https://pypi.org/project/aion-indian-market-calendar/).
 
 ```python
-"""Version1.8.0 offline session checks; not live exchange status."""
+"""Deterministic offline session checks, not live exchange status."""
 import os
 from pathlib import Path
 # Configure before importing the package. Offline is explicit, not the default.
@@ -42,7 +40,7 @@ def run():
         results.append({'market': market, 'at': at, 'open': value})
     cal = IndiaMarketCalendar.bundled(2026)
     assert str(cal.coverage_start) == '2026-01-01'
-    assert str(cal.coverage_end) == '2026-12-25'
+    assert str(cal.coverage_end) == '2026-12-31'
     assert cal.covers(__import__('datetime').date(2027, 1, 26)) is False
     try:
         is_market_open('NOT_A_MARKET', at=cases[0][1])
@@ -65,7 +63,7 @@ The program checks an ordinary January session, the bundled Republic Day closure
 
 The installed distribution exposes NSE, NSE_EQUITY, NSE_EQUITY_FNO_UNDERLYING, NSE_EQUITY_DERIVATIVES, BSE_EQUITY, BSE_EQUITY_FNO_UNDERLYING, BSE_EQUITY_DERIVATIVES, NSE_CURRENCY_DERIVATIVES, NSE_COMMODITY_DERIVATIVES, MCX, NSE_INTEREST_RATE_DERIVATIVES and NSE_CORPORATE_BONDS session definitions. Use the documented segment rather than inventing a shorthand such as NSE_FO. The example tests four named markets only; it does not certify every session rule. [Published package](https://pypi.org/project/aion-indian-market-calendar/).
 
-Timezone-aware inputs are converted to Asia/Kolkata. Naive datetimes are interpreted in that timezone; a date alone becomes midnight and is unsuitable for asking whether an intraday session is open. The bundled coverage observed in this version is 2026-01-01 through 2026-12-25. Check covers; an unsupported date must raise rather than return an assumed closure. [Public implementation](https://github.com/AION-Analytics-India/aion-indian-market-calendar).
+Timezone-aware inputs are converted to Asia/Kolkata. Naive datetimes are interpreted in that timezone; a date alone becomes midnight and is unsuitable for asking whether an intraday session is open. The bundled coverage in 1.8.1 and 1.8.2 is 2026-01-01 through 2026-12-31. Check covers; an unsupported date must raise rather than return an assumed closure. [Public implementation](https://github.com/AION-Analytics-India/aion-indian-market-calendar).
 
 ## FAQ and limits
 

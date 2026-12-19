@@ -12,8 +12,9 @@ python -m pip install aion-indian-market-calendar
 ```
 
 No API key, account or network connection is needed: the calendar data ships inside the package.
-Python 3.10 to 3.14. Current release 1.8.1 covers **1 January to 31 December 2026**; 2027 data is not
-yet included, and a date outside the covered range raises `ValueError` instead of guessing.
+Python 3.10 to 3.14. Current release 1.8.2 covers **1 January to 31 December 2026**. It contains no 2027
+dates: as of 19 December 2026 NSE has not published its 2027 holidays. A date outside the covered range
+raises `ValueError` instead of guessing. See [2027 dates](#2027-dates).
 
 ## Quick start
 
@@ -32,7 +33,20 @@ cal.is_market_open("2026-04-01T10:00:00+05:30", market="CDS")       # False: cur
 get_expiry_day("NIFTY", "2026-12-07", calendar=cal)                 # datetime.date(2026, 12, 8): weekly, Tuesday
 ```
 
-Every result above was produced by release 1.8.1 with `AION_IN_CALENDAR_OFFLINE=1` set.
+Every result above was produced by release 1.8.2 with `AION_IN_CALENDAR_OFFLINE=1` set.
+
+## 2027 dates
+
+- **None are included in 1.8.2.** From 1 January 2027 a question about today is refused with `ValueError`
+  until the exchange's list is published and added to the
+  [shared data](https://github.com/AION-Analytics-India/aion-market-calendar-data).
+- **No new release is needed then.** An installed 1.8.2 that may refresh its data picks the new year up at its
+  next daily check, verifies its SHA-256 and answers from it, also in a program that is already running.
+  1.8.1 and earlier do not: their module helpers and plain constructor stay with 2026.
+- An install with `AION_IN_CALENDAR_OFFLINE=1` never refreshes and needs a later release that bundles 2027.
+- Build the calendar without a year, `IndiaMarketCalendar()`, or use the module helpers, to get an answer for
+  every loaded year. `IndiaMarketCalendar.bundled(2026)` is fixed to 2026 and refuses dates in 2027; only its
+  `next_trading_day` goes on into the next loaded year.
 
 ## When to use this package instead of a general exchange calendar
 
@@ -58,7 +72,7 @@ For Lithuanian and other EU venues, see the companion package
 
 ## Covered dates and markets
 
-Version 1.8.1 bundles Indian dataset 2026.12.03.1, with declared coverage
+Version 1.8.2 bundles Indian dataset 2026.12.03.1, the same as 1.8.1, with declared coverage
 **2026-01-01 through 2026-12-31** (1.8.0 bundled 2026.11.14, ending 2026-12-25).
 No Indian 2027 holiday payload is available in this version. Unsupported session/date questions raise, including
 next-trading-day searches that exhaust coverage. A calculated seasonal time
@@ -286,7 +300,14 @@ See [the complete update contract](docs/UPDATE_CONTRACT.md).
 
 ## Release notes, corrections and upgrade advice
 
-### Latest release: 1.8.1 (3 December 2026)
+### Latest release: 1.8.2 (19 December 2026)
+
+The year now comes from the date asked about, so 2027 data will work once it is published; see
+[2027 dates](#2027-dates). It contains no 2027 dates. No holiday, session or event changed. A year without data is refused
+with `ValueError` by every helper; some raised `FileNotFoundError` before, and the new exception is both. Details:
+[CHANGELOG](CHANGELOG.md).
+
+### 1.8.1 (3 December 2026)
 
 The bundled 2026 data now runs to **31 December 2026** (dataset 2026.12.03.1). Until this release
 the range ended on 25 December, the last holiday record, so dates from 26 to 31 December 2026 were

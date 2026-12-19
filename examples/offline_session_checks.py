@@ -1,4 +1,4 @@
-"""Public candidate 1.8.0: deterministic offline session checks, not live exchange status."""
+"""Deterministic offline session checks, not live exchange status."""
 import os
 from pathlib import Path
 # Configure before importing the package. Offline is explicit, not the default.
@@ -24,7 +24,7 @@ def run():
         results.append({'market': market, 'at': at, 'open': value})
     cal = IndiaMarketCalendar.bundled(2026)
     assert str(cal.coverage_start) == '2026-01-01'
-    assert str(cal.coverage_end) == '2026-12-25'
+    assert str(cal.coverage_end) == '2026-12-31'
     assert cal.covers(__import__('datetime').date(2027, 1, 26)) is False
     try:
         is_market_open('NOT_A_MARKET', at=cases[0][1])

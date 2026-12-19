@@ -101,3 +101,8 @@ Initial final-artifact freeze occurred before checking AGENTS release policy and
 ## 2026-11-14T17:16:21.618106+00:00 | Windows CRT boundary closure
 
 Earlier Windows boundary tests synthesized winerror5/32/33 but missed CRT errno-only EACCES. The real native test failed correctly; do not retry it away or relax assertions. Added platform-specific predicate and persistent-denial regressions, retained the failing receipt. A browser glyph resembled an en dash; actual rendered codepoints proved ASCII U+002D, so no unnecessary website source rewrite was made.
+
+
+## 2026-12-19 - offline example broken by 1.8.1
+
+Release 1.8.1 moved the range end to 31 December and left 25 December in examples/offline_session_checks.py and its tutorial, so the example failed on the released version. No test ran it. tests/test_version_consistency.py now runs it.

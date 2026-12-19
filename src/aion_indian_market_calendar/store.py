@@ -64,7 +64,7 @@ SCHEMA_VERSION = 1
 
 #: Compared with a manifest's minimum_client_version. Always this release's version;
 #: tests/test_version_consistency.py fails when it is not.
-CLIENT_VERSION = "1.8.1"
+CLIENT_VERSION = "1.8.2"
 
 #: Shipped inside the wheel. Always present, always the fallback.
 BUNDLED_DIR = Path(__file__).resolve().parent / "data"

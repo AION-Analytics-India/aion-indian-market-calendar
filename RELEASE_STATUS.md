@@ -1,4 +1,21 @@
-# 1.8.0 build-time release evidence and limits
+# Release evidence and limits
+
+## 1.8.2 (19 December 2026): year selection
+
+No calendar data changed: the bundled dataset is 2026.12.03.1, the same files as
+in 1.8.1, and no 2027 date is included. As of 19 December 2026 NSE has not
+published its 2027 holidays. The change is which loaded year answers a question.
+
+| Gate | Evidence / boundary |
+| --- | --- |
+| One year loaded | At midnight of 1 January 2027 India time every session, settlement, phase, Muhurat and expiry question refuses with `ValueError` (tests/test_year_selection.py, fixed clock) |
+| Second year published later | An invented 2027 file, served over loopback HTTP, is hash-checked, adopted and answered from by a process that was already running; a changed file or a manifest that needs a newer client is refused (same test file) |
+| Artifacts | Wheel and sdist acceptance on three operating systems runs in the verification workflow for the exact released commit |
+| Managed updater | Unchanged and not production-activated. `scripts/verify_managed_lifecycle.py` still names 1.8.0 as its starting version and was not run for 1.8.2 |
+
+The rest of this file is the 1.8.0 record.
+
+## 1.8.0 build-time release evidence and limits
 
 This is a correctness-only release source. This file records build-time scope,
 not a live PyPI status feed. Verify actual publication, date and downloadable

@@ -129,3 +129,5 @@ CAL-STORE native error boundary corrected without changing store topology, rule/
 2026-12-10: CITATION.cff added under CAL-DOCS (version 1.8.1, released 2026-12-03 per PyPI; MIT; author AION Analytics; validated with cffconvert 2.0.0 against schema 1.2.0). Documentation metadata only; no runtime component, API, data flow or release changed.
 
 2026-12-19: CAL-CORE year selection (branch prep/year-selection-2027, not released). store.default_year() added; module helpers, constructor, bundled() and the override helpers choose the year from the date or the clock, not a constant. New use of store by microstructure.py. tests/test_year_selection.py uses an invented second year, in memory only. No data, route or deployment change.
+
+2026-12-19 (release 1.8.2): CAL-ENGINE objects built without a year delegate to the object of another loaded year; CAL-PHASE reads the current year from CAL-STORE; CAL-STORE gains CLIENT_VERSION and current_year(). CAL-DATA row corrected to dataset 2026.12.03.1 (it still named 1.8.0). tests/test_version_consistency.py added. No data, route, external dependency or deployment change; the data-flow diagram is unchanged.

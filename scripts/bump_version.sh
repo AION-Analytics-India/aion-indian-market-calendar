@@ -39,7 +39,7 @@ echo -e "${GREEN}Bumping version to $NEW_VERSION in $PACKAGE_ROOT...${NC}"
 # Define files to update
 PYPROJECT_TOML="$PACKAGE_ROOT/pyproject.toml"
 INIT_PY="$PACKAGE_ROOT/src/aion_indian_market_calendar/__init__.py"
-DOCS_README="$PACKAGE_ROOT/publish_assets/aion-indian-market-calendar-docs/README.md"
+STORE_PY="$PACKAGE_ROOT/src/aion_indian_market_calendar/store.py"
 
 # Determine sed -i compatibility
 SED_INPLACE=(sed -i '')
@@ -63,12 +63,13 @@ else
     echo -e "${RED}Warning: $INIT_PY not found.${NC}"
 fi
 
-# 3. Update publish_assets docs README
-if [ -f "$DOCS_README" ]; then
-    echo "Updating $DOCS_README..."
-    "${SED_INPLACE[@]}" "s/- \*\*Version:\*\* [0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}/- \*\*Version:\*\* $NEW_VERSION/" "$DOCS_README"
+# 3. Update the client version compared with a data manifest's minimum
+if [ -f "$STORE_PY" ]; then
+    echo "Updating $STORE_PY..."
+    "${SED_INPLACE[@]}" "s/CLIENT_VERSION = \"[0-9]\{1,\}\.[0-9]\{1,\}\.[0-9]\{1,\}\"/CLIENT_VERSION = \"$NEW_VERSION\"/" "$STORE_PY"
 else
-    echo -e "${RED}Warning: $DOCS_README not found.${NC}"
+    echo -e "${RED}Warning: $STORE_PY not found.${NC}"
 fi
 
-echo -e "${GREEN}Version bump complete!${NC}"
+echo -e "${GREEN}Version bumped in the package.${NC}"
+echo "Release texts, the publication gate and its workflow are edited by hand; tests/test_version_consistency.py names any that were missed."

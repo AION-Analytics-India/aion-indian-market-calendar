@@ -43,7 +43,7 @@ currency derivatives). It is maintained by AION Analytics.
 - **Releases** go only through the manual exact-artifact workflow in
   `.github/workflows/publish.yml`, after explicit founder GO. Its preflight mode
   verifies the existing PyPI publisher without uploading. Publish mode requires
-  the exact approved source/run/hashes and v1.8.0 tag; a tag alone uploads nothing.
+  the exact approved source/run/hashes and that version's tag; a tag alone uploads nothing.
   Never rebuild after artifact approval, upload from a laptop, force-push or
   rewrite published history.
   Dated note, 25 October 2026: the founder granted a one-time exception to this rule for release

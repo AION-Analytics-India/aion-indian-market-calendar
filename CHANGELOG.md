@@ -1,3 +1,28 @@
+# 1.8.2 (2026-12-19): the year comes from the date asked about
+
+**This release contains no 2027 dates.** As of 19 December 2026 NSE has not published its 2027 holidays. Dates in 2027 are
+refused with `ValueError`, as before. When the official list is published and added to
+[aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data), an installed 1.8.2 that may
+refresh its data picks it up at its next daily check, without a new release and without a restart. An install that never
+refreshes (`AION_IN_CALENDAR_OFFLINE=1`) needs a release that bundles the new year.
+
+- Until 1.8.1 `is_market_open()`, `is_continuous_trading()` and `next_trading_day()` at module level, the plain constructor,
+  `bundled()` without a year and `settlement_holidays()` used 2026 whatever the date, so a second year of data would not have
+  reached them. They now take the year from the date asked about, or from today's date in India.
+- A calendar built without naming a year answers for every loaded year, also when a new year's data arrives while the program
+  is running. `bundled(2026)` stays with 2026, except that `next_trading_day` goes on into the next year when it is loaded.
+- A year without data is now refused with `ValueError` everywhere, as documented. `is_trading_day`, `is_settlement_day`,
+  `get_market_phase`, `muhurat_session`, `get_expiry_day` and `bundled(year)` raised `FileNotFoundError` for it. The new
+  exception is both, so code that catches either one keeps working.
+- `settlement_holidays()` without a year refuses when the current year is not loaded, instead of listing an earlier year.
+- A caller's own calendar without events is no longer replaced by the bundled one in the settlement, phase and expiry helpers.
+- No holiday, session or event changed. The bundled dataset is still 2026.12.03.1.
+- The client version used for the data manifest's minimum-version check is 1.8.2, and a test keeps every stated version equal.
+- The offline example and its tutorial expected the range end of 1.8.0 and failed on 1.8.1; both are corrected.
+- Tests: the questions above at midnight of 1 January 2027 with and without a second year, and the real download path with an
+  invented second year on a local server, including a changed file and a manifest for a newer client. The second year in the
+  tests is invented and is not a statement about any exchange.
+
 # 1.8.1 (2026-12-03): the 2026 range runs to 31 December
 
 - The bundled dataset is now 2026.12.03.1, the same files as
@@ -53,15 +78,6 @@ This source heading is not publication proof. [Dated correction and apology](doc
   no rebuild after approval, and no skip-existing concealment.
 - Existing1.7.1 users need a manual environment-specific upgrade and application
   retest. Earlier affected-version ranges have not been independently established.
-
-
-## Unreleased
-
-- The year is taken from the date asked about. `is_market_open()`, `is_continuous_trading()` and `next_trading_day()` at
-  module level, the plain constructor, `bundled()` without a year, `settlement_holidays()` and the live-override helpers
-  used 2026 whatever the date. With one year of data nothing changes: a date outside it is still refused with `ValueError`.
-- `next_trading_day` continues into the next year's data when that year is loaded, and refuses when it is not.
-- No holiday, session or event changed. No 2027 data is included.
 
 ## Historical candidate records below
 
