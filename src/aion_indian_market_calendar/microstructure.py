@@ -37,6 +37,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
+from . import store
 from .calendar import IndiaMarketCalendar, _attach_timezone, _coerce_datetime, get_ist_timezone
 from .models import SESSION_KIND_CLOSING_AUCTION
 
@@ -175,12 +176,14 @@ def is_trading_day(
     return cal.is_trading_day(_noon(cal, when), market=market)
 
 
-def settlement_holidays(year: int = 2026, *, calendar: IndiaMarketCalendar | None = None) -> list[date]:
+def settlement_holidays(year: int | None = None, *, calendar: IndiaMarketCalendar | None = None) -> list[date]:
     """NSE Clearing's settlement holidays for *year* (weekdays only).
 
     The same list applies to every segment. On these days nothing settles, even
     in segments that trade (equity trades on four of them in 2026).
     """
+    if year is None:
+        year = calendar.coverage_start.year if calendar is not None and calendar.coverage_start else store.default_year()
     cal = calendar or _calendar(year)
     return cal.holidays(market=_SETTLEMENT_REFERENCE_SEGMENT, year=year)
 

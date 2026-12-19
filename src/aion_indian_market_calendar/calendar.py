@@ -28,10 +28,6 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 
-#: The year the default constructor loads. Bundled data covers this; the store
-#: may carry more after a refresh.
-_DEFAULT_DATA_YEAR = 2026
-
 # ── Legacy data-file write guard (incident 2026-06-26) ──────────────────────
 _TAXONOMY_REQUIRED_KEYS = ("metadata", "config", "sectors", "categories")
 _TAXONOMY_MIN_BYTES = 10 * 1024  # size floor for the expected legacy data file
@@ -479,9 +475,9 @@ class IndiaMarketCalendar:
                 # verifies a SHA-256 per file before adopting anything and falls
                 # back to the bundled copy on any failure, so this cannot end up
                 # serving something unverified.
-                self._store_year = _DEFAULT_DATA_YEAR
                 self._store_generation = store.generation()
-                raw = store.payload_for(_DEFAULT_DATA_YEAR)
+                self._store_year = store.default_year()
+                raw = store.payload_for(self._store_year)
                 if raw is None:
                     raise ValueError("No verified calendar dataset is available; session status is unknown")
             else:
@@ -556,7 +552,7 @@ class IndiaMarketCalendar:
     @classmethod
     def bundled(
         cls,
-        year: int = 2026,
+        year: int | None = None,
         *,
         refresh_url: str | None = None,
         refresh_interval_hours: float = 6,
@@ -565,6 +561,8 @@ class IndiaMarketCalendar:
         taxonomy_refresh_enabled: bool = True,
     ) -> "IndiaMarketCalendar":
         generation = store.generation()
+        if year is None:
+            year = store.default_year()
         raw_payload = store.payload_for(year)
         if raw_payload is None:
             raise FileNotFoundError(f"No verified calendar data for {year}")
@@ -1198,6 +1196,11 @@ class IndiaMarketCalendar:
         local_dt = _coerce_datetime(after or self._now(), self.tz)
         cursor = local_dt.date()
         while True:
+            # One payload holds one year. A calendar from the store goes on in the next year's
+            # payload when there is one; without it the query below refuses the date, as before.
+            if (self._store_year is not None and cursor.year == self._store_year + 1
+                    and store.payload_for(cursor.year) is not None):
+                return type(self).bundled(cursor.year).next_trading_day(cursor, market=market)
             probe = _attach_timezone(datetime.combine(cursor, time(12, 0)), self.tz)
             if self.is_trading_day(probe, market=market):
                 return cursor

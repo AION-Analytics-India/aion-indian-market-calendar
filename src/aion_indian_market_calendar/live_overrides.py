@@ -77,7 +77,7 @@ def save_live_payload(path: str | Path, payload: dict[str, Any]) -> None:
     live_path.write_text(json.dumps(payload, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
 
 
-def known_holiday_names(*, year: int = 2026) -> list[str]:
+def known_holiday_names(*, year: int | None = None) -> list[str]:
     calendar = IndiaMarketCalendar.bundled(year)
     names = {
         str((event.metadata or {}).get("holiday_name") or "").strip()
@@ -86,7 +86,7 @@ def known_holiday_names(*, year: int = 2026) -> list[str]:
     return sorted(name for name in names if name)
 
 
-def match_known_holiday_names(text: str, *, year: int = 2026) -> list[str]:
+def match_known_holiday_names(text: str, *, year: int | None = None) -> list[str]:
     haystack = str(text or "").strip().lower()
     if not haystack:
         return []
@@ -130,12 +130,14 @@ def apply_holiday_date_change(
     holiday_name: str,
     new_date: date | str,
     live_path: str | Path,
-    year: int = 2026,
+    year: int | None = None,
     circular_url: str | None = None,
     circular_title: str | None = None,
     note: str | None = None,
     save: bool = True,
 ) -> HolidayDateShiftResult:
+    if year is None:
+        year = _normalize_new_date(new_date).year  # the holiday stays in its own year
     calendar = IndiaMarketCalendar.bundled(year)
     base_events = [event for event in calendar.events if _holiday_matches(event, holiday_name)]
     if not base_events:

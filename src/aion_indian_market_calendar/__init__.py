@@ -10,7 +10,9 @@ except Exception:
 
 
 from . import calendar
+from . import store
 from .calendar import (
+    _coerce_datetime,
     CLOSING_AUCTION_EFFECTIVE_FROM,
     EventCalendar,
     IndiaMarketCalendar,
@@ -82,23 +84,33 @@ __all__ = [
 
 
 @lru_cache(maxsize=4)
-def _bundled_calendar(year: int = 2026) -> IndiaMarketCalendar:
+def _bundled_calendar(year: int) -> IndiaMarketCalendar:
     return IndiaMarketCalendar.bundled(year)
+
+
+def _resolve(at: date | datetime | str | None, year: int | None) -> tuple[IndiaMarketCalendar, datetime]:
+    """The calendar of the year asked for, or of the year the question is about, in Indian time."""
+    tz = get_ist_timezone()
+    when = at if at is not None else datetime.now(tz)
+    if year is None:
+        year = _coerce_datetime(when, tz).year
+        if store.payload_for(year) is None:
+            year = store.default_year()  # that calendar refuses the date with ValueError, as documented
+    return _bundled_calendar(year), when
 
 
 def is_market_open(
     market: str = "NSE",
     at: date | datetime | str | None = None,
     *,
-    year: int = 2026,
+    year: int | None = None,
 ) -> bool:
     """Return whether *market* is open using the module-level API.
 
     This helper is market-first; an ``IndiaMarketCalendar`` instance instead
     uses ``calendar.is_market_open(at, market=market)``.
     """
-    calendar = _bundled_calendar(year)
-    when = at if at is not None else datetime.now(calendar.tz)
+    calendar, when = _resolve(at, year)
     return calendar.is_market_open(when, market=market)
 
 
@@ -106,11 +118,10 @@ def is_continuous_trading(
     market: str = "NSE",
     at: date | datetime | str | None = None,
     *,
-    year: int = 2026,
+    year: int | None = None,
 ) -> bool:
     """True only during continuous order matching, False during a closing auction."""
-    calendar = _bundled_calendar(year)
-    when = at if at is not None else datetime.now(calendar.tz)
+    calendar, when = _resolve(at, year)
     return calendar.is_continuous_trading(when, market=market)
 
 
@@ -118,8 +129,7 @@ def next_trading_day(
     market: str = "NSE",
     after: date | datetime | str | None = None,
     *,
-    year: int = 2026,
+    year: int | None = None,
 ) -> date:
-    calendar = _bundled_calendar(year)
-    when = after if after is not None else datetime.now(calendar.tz)
+    calendar, when = _resolve(after, year)
     return calendar.next_trading_day(when, market=market)

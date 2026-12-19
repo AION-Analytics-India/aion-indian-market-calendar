@@ -54,7 +54,7 @@ import time as _time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -790,6 +790,17 @@ def status() -> dict[str, Any]:
 def payload_for(year: int) -> dict[str, Any] | None:
     """The event payload for a year, or None when nothing is loaded for it."""
     return load().get(year)
+
+
+def default_year(today: date | None = None) -> int:
+    """The year to answer from when the caller names none: the current year in India if its data is
+    loaded, otherwise the latest loaded year. With no data for today the calendar returned still
+    refuses today's date; it never guesses."""
+    years = sorted(load())
+    if not years:
+        raise ValueError("No verified calendar dataset is available; session status is unknown")
+    current = (today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()).year
+    return current if current in years else years[-1]
 
 
 def payloads() -> dict[int, dict[str, Any]]:

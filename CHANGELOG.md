@@ -54,6 +54,15 @@ This source heading is not publication proof. [Dated correction and apology](doc
 - Existing1.7.1 users need a manual environment-specific upgrade and application
   retest. Earlier affected-version ranges have not been independently established.
 
+
+## Unreleased
+
+- The year is taken from the date asked about. `is_market_open()`, `is_continuous_trading()` and `next_trading_day()` at
+  module level, the plain constructor, `bundled()` without a year, `settlement_holidays()` and the live-override helpers
+  used 2026 whatever the date. With one year of data nothing changes: a date outside it is still refused with `ValueError`.
+- `next_trading_day` continues into the next year's data when that year is loaded, and refuses when it is not.
+- No holiday, session or event changed. No 2027 data is included.
+
 ## Historical candidate records below
 
 The following dated entries preserve earlier implementation/review state. Their
