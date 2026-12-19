@@ -62,6 +62,10 @@ log = logging.getLogger(__name__)
 
 SCHEMA_VERSION = 1
 
+#: Compared with a manifest's minimum_client_version. Always this release's version;
+#: tests/test_version_consistency.py fails when it is not.
+CLIENT_VERSION = "1.8.1"
+
 #: Shipped inside the wheel. Always present, always the fallback.
 BUNDLED_DIR = Path(__file__).resolve().parent / "data"
 
@@ -190,7 +194,7 @@ def _manifest_problem(manifest: Any) -> str | None:
         minimum = manifest.get("minimum_client_version")
         if minimum:
             from .software_updates import release_tuple
-            if release_tuple(minimum) > release_tuple("1.8.1"):
+            if release_tuple(minimum) > release_tuple(CLIENT_VERSION):
                 return "manifest needs a newer calendar client"
     except (KeyError, AttributeError, TypeError, ValueError):
         return "manifest metadata is invalid"
@@ -792,6 +796,11 @@ def payload_for(year: int) -> dict[str, Any] | None:
     return load().get(year)
 
 
+def current_year() -> int:
+    """The year of today's date in India."""
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).year
+
+
 def default_year(today: date | None = None) -> int:
     """The year to answer from when the caller names none: the current year in India if its data is
     loaded, otherwise the latest loaded year. With no data for today the calendar returned still
@@ -799,7 +808,7 @@ def default_year(today: date | None = None) -> int:
     years = sorted(load())
     if not years:
         raise ValueError("No verified calendar dataset is available; session status is unknown")
-    current = (today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()).year
+    current = today.year if today else current_year()
     return current if current in years else years[-1]
 
 

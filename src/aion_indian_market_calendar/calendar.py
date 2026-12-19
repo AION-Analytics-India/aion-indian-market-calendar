@@ -449,6 +449,15 @@ def _coerce_datetime(value: date | datetime | str, tz: tzinfo) -> datetime:
     return _convert_timezone(dt, tz)
 
 
+class CalendarYearUnavailable(FileNotFoundError, ValueError):
+    """No verified data is loaded for the year asked about.
+
+    ``ValueError`` is the documented refusal of a date outside the data.
+    ``FileNotFoundError`` is what ``bundled(year)`` raised before 1.8.2, so code
+    that catches either one keeps working.
+    """
+
+
 class IndiaMarketCalendar:
     def __init__(
         self,
@@ -462,6 +471,7 @@ class IndiaMarketCalendar:
         _raw: dict | list | None = None,
         _store_year: int | None = None,
         _store_generation: int | None = None,
+        _any_year: bool = False,
     ):
         # A calendar built from the store follows it: when the store adopts a
         # newer verified dataset, this object rebuilds itself on its next query
@@ -469,12 +479,18 @@ class IndiaMarketCalendar:
         self._store_year: int | None = _store_year
         self._store_generation: int | None = _store_generation
         self._syncing = False
+        # Built from the store without naming a year: a question about a date in
+        # another loaded year is answered from that year's data (see _for_year),
+        # so a process that runs over New Year needs no restart.
+        self._any_year = _any_year
+        self._other_years: dict[int, IndiaMarketCalendar] = {}
         if _raw is None:
             if events_json_path is None:
                 # Refreshed data if there is any, bundled otherwise. The store
                 # verifies a SHA-256 per file before adopting anything and falls
                 # back to the bundled copy on any failure, so this cannot end up
                 # serving something unverified.
+                self._any_year = True
                 self._store_generation = store.generation()
                 self._store_year = store.default_year()
                 raw = store.payload_for(self._store_year)
@@ -560,12 +576,15 @@ class IndiaMarketCalendar:
         taxonomy_manifesto_url: str | None = None,
         taxonomy_refresh_enabled: bool = True,
     ) -> "IndiaMarketCalendar":
+        """The verified data of *year*. Without a year: the current year in India if it is
+        loaded, else the latest loaded one, and dates in any other loaded year are answered too."""
         generation = store.generation()
+        any_year = year is None
         if year is None:
             year = store.default_year()
         raw_payload = store.payload_for(year)
         if raw_payload is None:
-            raise FileNotFoundError(f"No verified calendar data for {year}")
+            raise CalendarYearUnavailable(f"No verified calendar data for {year}; session status is unknown")
         data = json.dumps(raw_payload).encode("utf-8")
         return cls(
             refresh_url=refresh_url,
@@ -576,6 +595,7 @@ class IndiaMarketCalendar:
             _raw=json.loads(data.decode("utf-8")),
             _store_year=year,
             _store_generation=generation,
+            _any_year=any_year,
         )
 
     # ------------------------------------------------------------------
@@ -621,6 +641,19 @@ class IndiaMarketCalendar:
             self._store_generation = current
         finally:
             self._syncing = False
+
+    def _for_year(self, year: int) -> "IndiaMarketCalendar":
+        """The calendar that answers for *year*.
+
+        Another one only when this calendar was built without naming a year and
+        *year* is loaded. Otherwise this one, which refuses dates it does not cover.
+        """
+        if not self._any_year or year == self._store_year or store.payload_for(year) is None:
+            return self
+        other = self._other_years.get(year)
+        if other is None:
+            other = self._other_years[year] = type(self).bundled(year)
+        return other
 
     def data_generation(self) -> int | None:
         """The store generation this object currently answers from (None if not store-backed)."""
@@ -971,6 +1004,17 @@ class IndiaMarketCalendar:
         merged.update(self._live_events)
         return tuple(sorted(merged.values(), key=lambda event: (event.start, event.id)))
 
+    def _events_by_date(self) -> tuple[MarketEvent, ...]:
+        """Events for a question about a span of dates: of every loaded year when none was named."""
+        events = self._all_events()
+        others = [self._for_year(year) for year in store.payloads()] if self._any_year else []
+        others = [calendar for calendar in others if calendar is not self]
+        if not others:
+            return events
+        for calendar in others:
+            events += calendar._all_events()
+        return tuple(sorted(events, key=lambda event: (event.start, event.id)))
+
     def __iter__(self):
         return iter(self._all_events())
 
@@ -1033,6 +1077,8 @@ class IndiaMarketCalendar:
         *,
         exchange: str | None = None,
     ) -> list[date]:
+        if year is not None and (calendar := self._for_year(year)) is not self:
+            return calendar.holidays(market, year, exchange=exchange)
         if year is not None and not (self.coverage_start and self.coverage_end and
                                      self.coverage_start.year <= year <= self.coverage_end.year):
             raise ValueError(f"No verified holiday coverage for {year}")
@@ -1050,6 +1096,9 @@ class IndiaMarketCalendar:
     def covers(self, day: date) -> bool:
         """Whether *day* falls inside the bundled data's declared range."""
         day = _coerce_datetime(day, self.tz).date()
+        calendar = self._for_year(day.year)
+        if calendar is not self:
+            return calendar.covers(day)
         if not self._declared_coverage:
             # Caller records with no declared interval establish only explicit
             # holiday/session facts, not the weekdays between unrelated events.
@@ -1075,6 +1124,9 @@ class IndiaMarketCalendar:
 
     def is_trading_day(self, dt: datetime, market: str = "NSE") -> bool:
         local_dt = _coerce_datetime(dt, self.tz)
+        calendar = self._for_year(local_dt.year)
+        if calendar is not self:
+            return calendar.is_trading_day(local_dt, market=market)
         self._warn_if_outside_coverage(local_dt.date())
         market_key = self._resolve_market_key(market)
         if self._session_overrides_for_day(local_dt.date(), market_key):
@@ -1114,6 +1166,9 @@ class IndiaMarketCalendar:
 
     def active_session_rule(self, day: date, market: str = "NSE") -> SessionRule | None:
         """The effective-dated rule governing *market* on *day*, if any."""
+        calendar = self._for_year(day.year)
+        if calendar is not self:
+            return calendar.active_session_rule(day, market=market)
         market_key = self._resolve_market_key(market)
         covering = [rule for rule in self.session_rules.get(market_key, []) if rule.covers(day)]
         if covering:
@@ -1137,6 +1192,9 @@ class IndiaMarketCalendar:
 
     def get_session(self, dt: datetime, market: str = "NSE") -> list[SessionSegment] | None:
         local_dt = _coerce_datetime(dt, self.tz)
+        calendar = self._for_year(local_dt.year)
+        if calendar is not self:
+            return calendar.get_session(local_dt, market=market)
         self._require_coverage(local_dt.date())
         market_key = self._resolve_market_key(market)
         overrides = self._session_overrides_for_day(local_dt.date(), market_key)
@@ -1195,6 +1253,9 @@ class IndiaMarketCalendar:
     ) -> date:
         local_dt = _coerce_datetime(after or self._now(), self.tz)
         cursor = local_dt.date()
+        calendar = self._for_year(cursor.year)
+        if calendar is not self:
+            return calendar.next_trading_day(cursor, market=market)
         while True:
             # One payload holds one year. A calendar from the store goes on in the next year's
             # payload when there is one; without it the query below refuses the date, as before.
@@ -1210,7 +1271,7 @@ class IndiaMarketCalendar:
         local_dt = _coerce_datetime(dt, self.tz)
         index_tokens = {item.strip().upper() for item in indices if item and item.strip()}
         relevant: list[MarketEvent] = []
-        for event in self._all_events():
+        for event in self._for_year(local_dt.year)._all_events():
             if not self._event_active_at(event, local_dt):
                 continue
             if not event.applies_to:
@@ -1225,7 +1286,7 @@ class IndiaMarketCalendar:
         target = _coerce_datetime(day, self.tz).date()
         return [
             event
-            for event in self._all_events()
+            for event in self._for_year(target.year)._all_events()
             if event.day == target and (exchange is None or self._event_applies_to_market(event, exchange))
         ]
 
@@ -1242,7 +1303,7 @@ class IndiaMarketCalendar:
             end_dt = end_dt.replace(hour=23, minute=59, second=59, microsecond=999999)
         return [
             event
-            for event in self._all_events()
+            for event in self._events_by_date()
             if start_dt <= event.start <= end_dt and (exchange is None or self._event_applies_to_market(event, exchange))
         ]
 
@@ -1256,7 +1317,7 @@ class IndiaMarketCalendar:
         cutoff = _coerce_datetime(as_of or datetime.now(self.tz), self.tz)
         events = [
             event
-            for event in self._all_events()
+            for event in self._events_by_date()
             if event.start >= cutoff and (exchange is None or self._event_applies_to_market(event, exchange))
         ]
         return events[:limit] if limit is not None else events

@@ -137,6 +137,12 @@ def _calendar(year: int) -> IndiaMarketCalendar:
     return IndiaMarketCalendar.bundled(year)
 
 
+def _calendar_for(year: int, calendar: IndiaMarketCalendar | None) -> IndiaMarketCalendar:
+    """The caller's calendar, or the shared one of *year*. Compared with None on purpose: a calendar
+    without events is falsy, and must refuse rather than be replaced by the bundled data."""
+    return _calendar(year) if calendar is None else calendar._for_year(year)
+
+
 def _as_date(value: date | datetime | str) -> date:
     if isinstance(value, datetime):
         return _coerce_datetime(value, get_ist_timezone()).date()
@@ -172,19 +178,20 @@ def is_trading_day(
     holidays are closed. Accepts a date, a datetime or an ISO string.
     """
     when = _as_date(day)
-    cal = calendar or _calendar(when.year)
+    cal = _calendar_for(when.year, calendar)
     return cal.is_trading_day(_noon(cal, when), market=market)
 
 
 def settlement_holidays(year: int | None = None, *, calendar: IndiaMarketCalendar | None = None) -> list[date]:
-    """NSE Clearing's settlement holidays for *year* (weekdays only).
+    """NSE Clearing's settlement holidays for *year* (weekdays only), by default the current year.
 
     The same list applies to every segment. On these days nothing settles, even
-    in segments that trade (equity trades on four of them in 2026).
+    in segments that trade (equity trades on four of them in 2026). Raises
+    ``ValueError`` when the year's data is not loaded.
     """
     if year is None:
-        year = calendar.coverage_start.year if calendar is not None and calendar.coverage_start else store.default_year()
-    cal = calendar or _calendar(year)
+        year = calendar.coverage_start.year if calendar is not None and calendar.coverage_start else store.current_year()
+    cal = _calendar_for(year, calendar)
     return cal.holidays(market=_SETTLEMENT_REFERENCE_SEGMENT, year=year)
 
 
@@ -200,7 +207,7 @@ def is_settlement_day(
     outside the bundled data range.
     """
     when = _as_date(day)
-    cal = calendar or _calendar(when.year)
+    cal = _calendar_for(when.year, calendar)
     _require_coverage(cal, when, "settlement status")
     if when.weekday() >= 5:
         return False
@@ -222,7 +229,7 @@ def muhurat_session(
 ) -> MuhuratSession | None:
     """The Muhurat session for *market* on *day*, or ``None`` if there is none."""
     when = _as_date(day)
-    cal = calendar or _calendar(when.year)
+    cal = _calendar_for(when.year, calendar)
     cal._require_coverage(when)
     key = cal._resolve_market_key(market)
     lineage = set(cal._market_lineage(key))
@@ -348,7 +355,7 @@ def get_market_phase(
     ``CONTINUOUS``.
     """
     when = at if at is not None else datetime.now(get_ist_timezone())
-    cal = calendar or _calendar(_as_date(when).year)
+    cal = _calendar_for(_as_date(when).year, calendar)
     local = _coerce_datetime(when, cal.tz)
     day, clock = local.date(), local.timetz().replace(tzinfo=None)
     key = cal._resolve_market_key(market)
@@ -451,7 +458,7 @@ def get_expiry_day(
         )
 
     def cal_for(when: date) -> IndiaMarketCalendar:
-        return calendar or _calendar(when.year)
+        return _calendar_for(when.year, calendar)
 
     if rule.periodicity == "weekly":
         scheduled = start + timedelta(days=(rule.weekday - start.weekday()) % 7)

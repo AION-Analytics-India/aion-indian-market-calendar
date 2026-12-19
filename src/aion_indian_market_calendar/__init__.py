@@ -91,9 +91,9 @@ def _bundled_calendar(year: int) -> IndiaMarketCalendar:
 def _resolve(at: date | datetime | str | None, year: int | None) -> tuple[IndiaMarketCalendar, datetime]:
     """The calendar of the year asked for, or of the year the question is about, in Indian time."""
     tz = get_ist_timezone()
-    when = at if at is not None else datetime.now(tz)
+    when = _coerce_datetime(at, tz) if at is not None else datetime.now(tz)
     if year is None:
-        year = _coerce_datetime(when, tz).year
+        year = when.year
         if store.payload_for(year) is None:
             year = store.default_year()  # that calendar refuses the date with ValueError, as documented
     return _bundled_calendar(year), when
