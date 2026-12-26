@@ -9,8 +9,8 @@ answered as "none".
 | Gate | Evidence / boundary |
 | --- | --- |
 | 2027 data | tests/test_2027_calendar.py, driven by an independently prepared check list (tests/fixtures/AION-India-2027-holiday-checks.json) |
-| 2026 data | File and hash unchanged from 1.8.2; the full suite passes |
-| Older clients | Published 1.5.1 to 1.8.2 adopt the two-year data over a loopback server and keep their 2026 answers; 1.6.0 and later answer the sampled 2027 checks. 1.5.1 answers 2027 from weekday rules, as it does without this data |
+| 2026 data | One correction: MCX 2026-01-15 morning closed, evening open (MCX/TRD/017/2026). tests/test_2026_mcx_correction.py compares every 2026 answer with the 1.8.2 data: only MCX on that day differs |
+| Older clients | 1.4.2 to 1.8.2 adopt the new data over a loopback server; no answer of any version gets worse. 1.8.2 answers 2027 on every helper, also in a running process. 1.8.0 and 1.8.1 refuse 2027 on the constructor, is_market_open and next_trading_day. Withdrawn 1.4.2 to 1.7.1 answer some 2027 questions wrongly, with or without the new data |
 | Artifacts | Wheel and sdist acceptance on three operating systems runs in the verification workflow for the exact release commit; publication needs the approval phrase in scripts/verify_publication_gate.py |
 | Not covered | BSE currency, debt and commodity; NSE debt, mutual fund and SLBS; Union Budget 2027 session; 2027 Muhurat timings |
 | Managed updater | Unchanged and not production-activated |

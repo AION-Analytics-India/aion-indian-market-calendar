@@ -24,7 +24,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "New Year Day",
         "morning_session": "open",
         "evening_session": "closed",
@@ -78,6 +78,42 @@
           "market": "NSE_COMMODITY_DERIVATIVES",
           "open": "09:00:00",
           "close": "17:00:00"
+        }
+      ]
+    },
+    {
+      "id": "MCX_SPECIAL_20260115",
+      "name": "MCX Partial Trading Day (Evening Only): Municipal Corporation Election - Maharashtra",
+      "category": "MARKET_SCHEDULE",
+      "impact": "HIGH",
+      "applies_to": [
+        "MCX"
+      ],
+      "start": "2026-01-15T00:00:00+05:30",
+      "end": "2026-01-15T23:59:59+05:30",
+      "policy": {
+        "action": "ALLOW",
+        "size_multiplier": 0.5,
+        "blocked_strategy_tags": [],
+        "allowed_strategy_tags": [],
+        "reason": "MCX evening-only session; morning closed"
+      },
+      "metadata": {
+        "exchange": "MCX",
+        "segment": "MCX",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2026/january/circular-017---2026gu39024.pdf (MCX/TRD/017/2026 dated 2026-01-12)",
+        "holiday_name": "Municipal Corporation Election - Maharashtra",
+        "session_status": "evening_only",
+        "agri_note": "MCX/TRD/017/2026: the evening session runs 17:00 to 23:55, and to 21:00 for selected agricultural commodities. The package does not model per-contract hours; the 23:55 close applies to non-agricultural contracts.",
+        "correction_note": "Added 2026-12-26. Until then this day had no MCX record, so MCX was answered as a normal trading day although its morning session was closed.",
+        "verified_on": "2026-12-26",
+        "verification": "exchange_document_read"
+      },
+      "session_override": [
+        {
+          "market": "MCX",
+          "open": "17:00:00",
+          "close": "23:55:00"
         }
       ]
     },
@@ -245,7 +281,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Republic Day"
       }
     },
@@ -540,7 +576,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Holi (2nd Day)",
         "session_status": "evening_only"
       },
@@ -811,7 +847,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Shri Ram Navmi",
         "session_status": "evening_only"
       },
@@ -990,7 +1026,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Shri Mahavir Jayanti",
         "session_status": "evening_only"
       },
@@ -1229,7 +1265,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Good Friday"
       }
     },
@@ -1411,7 +1447,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Dr. Baba Saheb Ambedkar Jayanti",
         "session_status": "evening_only"
       },
@@ -1590,7 +1626,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Maharashtra Day",
         "session_status": "evening_only"
       },
@@ -1798,7 +1834,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Bakri Id",
         "session_status": "evening_only"
       },
@@ -2035,7 +2071,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Moharram",
         "session_status": "evening_only"
       },
@@ -2335,7 +2371,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Ganesh Chaturthi",
         "session_status": "evening_only"
       },
@@ -2540,7 +2576,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Mahatma Gandhi Jayanti"
       }
     },
@@ -2722,7 +2758,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Dassera",
         "session_status": "evening_only"
       },
@@ -3052,7 +3088,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Diwali-Balipratipada",
         "session_status": "evening_only"
       },
@@ -3231,7 +3267,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Guru Nanak Jayanti",
         "session_status": "evening_only"
       },
@@ -3465,7 +3501,7 @@
       "metadata": {
         "exchange": "MCX",
         "segment": "MCX",
-        "source": "https://www.mcxindia.com/market-operations/trading-survelliance/trading-holidays",
+        "source": "https://www.mcxindia.com/docs/default-source/circulars/english/2025/december/circular-636-2025guc877eb08-5a12-46b1-9aee-d233258a4887.pdf (MCX/TRD/636/2025 dated 2025-12-15)",
         "holiday_name": "Christmas"
       }
     },
@@ -4251,7 +4287,8 @@
     "mcx_winter_close_circular": "https://www.mcxindia.com/docs/default-source/circulars/english/2026/september/circular-550--2026.pdf",
     "nse_commodity_partial_holiday_circular": "https://nsearchives.nseindia.com/content/circulars/COM71784.pdf",
     "nse_muhurat_cm_circular": "https://nsearchives.nseindia.com/content/circulars/CMTR76941.pdf",
-    "nse_muhurat_fo_circular": "https://nsearchives.nseindia.com/content/circulars/FAOP76940.pdf"
+    "nse_muhurat_fo_circular": "https://nsearchives.nseindia.com/content/circulars/FAOP76940.pdf",
+    "mcx_election_closure_circular_20260115": "https://www.mcxindia.com/docs/default-source/circulars/english/2026/january/circular-017---2026gu39024.pdf (MCX/TRD/017/2026 dated 2026-01-12; sha256 8b3d988d1d6749d241fdfeb2b52dc640522c87363304746811fe5de18d7af55b; read 2026-12-26)"
   },
   "session_rules": {
     "NSE_COMMODITY_DERIVATIVES": [
@@ -4455,6 +4492,10 @@
     {
       "at": "2026-12-03",
       "change": "range.end 2026-12-25 -> 2026-12-31 (whole-year 2026 lists; NSE holiday master checked 2026-12-03). Base is the dataset bundled in 1.8.0 (2026.11.14, including the 8 Nov Muhurat CAS and F&O sessions). Events unchanged."
+    },
+    {
+      "at": "2026-12-26",
+      "change": "MCX 2026-01-15: morning session closed, evening session open (MCX/TRD/017/2026), added as MCX_SPECIAL_20260115; no other event changed. The same day the 16 MCX holiday records were pointed at MCX/TRD/636/2025 (source text only)."
     }
   ]
 }

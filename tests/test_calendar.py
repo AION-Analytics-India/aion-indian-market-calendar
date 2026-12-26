@@ -80,7 +80,13 @@ def test_bundled_segment_holidays_and_sessions():
     ]
     assert date(2026, 3, 3) not in calendar.holidays(market="MCX", year=2026)
     assert date(2026, 4, 3) in calendar.holidays(market="MCX", year=2026)
-    mcx_normal_session = calendar.get_session(datetime(2026, 1, 15, 18, 0), market="MCX")
+    # 15 January 2026: MCX morning session closed, evening open (MCX/TRD/017/2026; corrected in 1.8.3, before which
+    # this test asserted a normal day). The next day is a normal winter day.
+    mcx_election_session = calendar.get_session(datetime(2026, 1, 15, 18, 0), market="MCX")
+    assert [(segment.market, segment.open.isoformat(), segment.close.isoformat()) for segment in mcx_election_session] == [
+        ("MCX", "17:00:00", "23:55:00"),
+    ]
+    mcx_normal_session = calendar.get_session(datetime(2026, 1, 16, 18, 0), market="MCX")
     assert mcx_normal_session is not None
     assert [(segment.market, segment.open.isoformat(), segment.close.isoformat()) for segment in mcx_normal_session] == [
         ("MCX", "08:45:00", "08:59:00"),

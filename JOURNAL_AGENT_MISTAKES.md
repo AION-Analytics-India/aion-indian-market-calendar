@@ -127,3 +127,11 @@ Read the docstring and the existing tests before asserting an API's semantics.
 MCX/TRD/017/2026 (12 January 2026) closed the MCX morning session on 15 January 2026 for the Maharashtra municipal
 election; the 2026 data has no MCX event for that day, so the package answers that MCX traded normally. Not changed in
 1.8.3, which leaves 2026 behaviour as it was; recorded for a separate reviewed correction.
+
+## 2026-12-26 - a compatibility claim made from one API path
+
+The first 1.8.3 preparation reported that 1.6.0 and later "answer the 2027 checks correctly". The probe had used only
+the module-level is_trading_day. A full matrix by API path showed that 1.8.0 and 1.8.1 refuse 2027 on the constructor,
+is_market_open and next_trading_day (as the 1.8.2 changelog says), and that 1.6.0 and 1.7.1 answer some 2027 questions
+wrongly. Do instead: test every public path (module helpers, constructor, explicit year, bundled year, running process,
+new interpreter) before stating what a version does; data acceptance is not API behaviour.

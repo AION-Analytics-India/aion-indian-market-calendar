@@ -12,6 +12,10 @@ python -m pip install aion-indian-market-calendar
 ```
 
 No API key, account or network connection is needed: the calendar data ships inside the package.
+
+Install once. Online installations receive verified exchange calendar updates automatically (a hash-checked
+data refresh, at most once a day). Offline installations work from the bundled data. Software upgrades stay
+under your control: a data refresh never installs Python code, and `pip` is never run for you.
 Python 3.10 to 3.14. Current release 1.8.3 covers **1 January 2026 to 31 December 2027**. The 2027 dates
 come from the 2027 holiday circulars of NSE, NSE Clearing, BSE and MCX (22 and 23 December 2026). A date
 outside the covered range raises `ValueError` instead of guessing. See [2027 dates](#2027-dates).
@@ -53,9 +57,12 @@ circulars; weekend holidays are not listed because a weekend is closed anyway.
   timings will be added to the shared data when the exchanges notify them.
 - **1 February 2027 (Union Budget).** The exchanges announce any special or changed session close to the date.
   None is in the data yet; it will be added to the shared data when notified.
-- **Updating.** An installed 1.8.2 that may refresh its data receives the same 2027 data at its next daily check,
-  without a new release. Earlier versions refresh too, but some of their helpers stay with 2026, so upgrade.
-  An install with `AION_IN_CALENDAR_OFFLINE=1` never refreshes: upgrade to 1.8.3.
+- **Updating.** Calendar data and Python code update separately. An installed 1.8.2 that may refresh its data
+  receives the 2027 data at its next daily check and answers 2027 on every helper, also in a program that is
+  already running. 1.8.0 and 1.8.1 receive the data too, but their `IndiaMarketCalendar()`, `is_market_open` and
+  `next_trading_day` stay with 2026 and refuse 2027 dates with `ValueError`; upgrade to 1.8.3. Releases before
+  1.8.0 (all withdrawn from PyPI) can give wrong 2027 answers: upgrade. An install with `AION_IN_CALENDAR_OFFLINE=1`
+  never refreshes: upgrade to 1.8.3. A data refresh never upgrades the Python package.
 - Not covered: BSE currency, debt and commodity segments, NSE debt, mutual fund and SLBS segments, and
   per-contract hours (agricultural commodities close earlier in the evening).
 
@@ -83,8 +90,10 @@ For Lithuanian and other EU venues, see the companion package
 
 ## Covered dates and markets
 
-Version 1.8.3 bundles Indian dataset 2026.12.26.2 with declared coverage **2026-01-01 through 2027-12-31**:
-the 2026 file is the same as in 1.8.1 and 1.8.2, and the 2027 file is new. Dates in 2028 and later are refused.
+Version 1.8.3 bundles Indian dataset 2026.12.26.4 with declared coverage **2026-01-01 through 2027-12-31**.
+The 2027 file is new. The 2026 file has one correction: on 15 January 2026 the MCX morning session was closed and
+the evening session open (MCX/TRD/017/2026); earlier data answered MCX as a normal day. Its MCX holiday records now
+cite MCX/TRD/636/2025. Every other 2026 answer is unchanged. Dates in 2028 and later are refused.
 Unsupported session/date questions raise, including
 next-trading-day searches that exhaust coverage. A calculated seasonal time
 extending into another year is not holiday coverage for that year.
@@ -316,7 +325,7 @@ See [the complete update contract](docs/UPDATE_CONTRACT.md).
 The 2027 holidays and commodity sessions of NSE, BSE and MCX are bundled, read from the exchanges' 2027
 circulars; see [2027 dates](#2027-dates). Muhurat Trading on 29 October 2027 is recorded as announced without
 timings, and Muhurat questions for that day are refused until the timings are notified. 2026 answers are
-unchanged. Details: [CHANGELOG](CHANGELOG.md).
+unchanged except MCX on 15 January 2026 (morning session closed, MCX/TRD/017/2026). Details: [CHANGELOG](CHANGELOG.md).
 
 ### 1.8.2 (19 December 2026)
 

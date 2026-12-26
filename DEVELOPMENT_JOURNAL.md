@@ -152,3 +152,11 @@ register. Code change: muhurat_session refuses an announced Muhurat that has no 
 rehearsal runs on the 1.8.2 one-year dataset, as its own docstring foresaw. A settlement proposal is in
 docs/proposals/settlement-calendar.md. AGENTS.md gains yearly checks, including the 1 February Union Budget session
 (check in the second week of January). SITE_MAP.md is updated.
+
+## 2026-12-26 - release 1.8.3 candidate corrected after the owner's conditional GO
+
+The owner authorised a narrow exception to the 2026 freeze: MCX on 15 January 2026 (MCX/TRD/017/2026) is corrected
+in the data and bundled; a sweep over every 2026 day, market and sampled time shows no other answer changed. The
+MCX/TRD/636/2025 source correction is included. A compatibility matrix by version and API path replaced the earlier
+one-path claim (journal of mistakes). README states the separation of automatic data refresh and owner-controlled
+software upgrades.

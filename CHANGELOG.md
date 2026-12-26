@@ -1,8 +1,13 @@
 # 1.8.3 (2027 data): NSE, BSE and MCX holidays and commodity sessions for 2027
 
-- **2027 is bundled.** The data now covers 1 January 2026 to 31 December 2027 (dataset 2026.12.26.2, the same files as
-  [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data) commit 770245d). The 2026
-  file is unchanged. Dates in 2028 are refused with `ValueError`.
+- **2027 is bundled.** The data now covers 1 January 2026 to 31 December 2027 (dataset 2026.12.26.4, the same files as
+  [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data) commit bbc3cb4). Dates
+  in 2028 are refused with `ValueError`.
+- **One 2026 correction.** MCX on 15 January 2026: morning session closed, evening session open (MCX/TRD/017/2026, the
+  Maharashtra municipal election). Earlier data had no MCX record for that day and answered it as a normal day. The
+  agricultural evening close of 21:00 that day is noted in the record; per-contract hours are not modelled. The 16 MCX
+  holiday records of 2026 now cite MCX/TRD/636/2025 instead of a page MCX has removed (source text only). A test
+  compares every 2026 answer, market and sampled time with 1.8.2: only MCX on 15 January 2026 differs.
 - Sources, each read from the exchange on 26 December 2026: NSE/CMTR/78111, NSE/FAOP/78112, NSE/CD/78114, NSE/DS/78120,
   NSE/COM/78146, NSE/NMFTM/78143; NSE Clearing NCL/CMPT/78124, 78129, 78132, 78136 and NCL/CD/78137; BSE notices
   20261222-8, -18, -34 and -50; MCX/TRD/719/2026. Every 2027 event names its own circular.
@@ -21,8 +26,10 @@
 - BSE equity now has its own 2027 records from BSE notice 20261222-8 (in 2026 BSE dates were mirrored from NSE).
 - Not covered: BSE currency, debt and commodity segments; NSE debt, mutual fund and SLBS segments; the 1 February 2027
   Union Budget session (not yet notified); per-contract commodity hours.
-- Installs of 1.8.2 that may refresh receive the same 2027 data at their next daily check. Upgrading matters for
-  installs that never refresh.
+- Calendar data and Python code update separately. Installs of 1.8.2 that may refresh receive the 2027 data and the
+  2026 correction at their next daily check and answer on every helper. 1.8.0 and 1.8.1 receive the data, but their
+  constructor, `is_market_open` and `next_trading_day` refuse 2027 dates; releases before 1.8.0 (withdrawn) can answer
+  2027 wrongly. Upgrade those, and installs that never refresh. No data refresh installs Python code.
 - Tests: a 2027 check list prepared independently from the exchange notices (tests/fixtures/AION-India-2027-holiday-checks.json)
   drives new tests for every holiday, session boundary, evening close, time zone, weekend date, Muhurat, settlement,
   alias and the 2026 to 2027 transition. The year-selection rehearsal now runs on the 1.8.2 one-year dataset, kept as

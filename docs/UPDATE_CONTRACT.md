@@ -46,11 +46,12 @@ force bypasses the time throttle, never integrity, offline or schema rules.
 An abandoned .adoption.lock is not stolen automatically: the operator verifies
 that no writer remains before recovering that cache. Bundle fallback remains.
 
-The current candidate supports only 2026-01-01 through 2026-12-25. Its review
-reminder is 2026-10-01 and is overdue. The maintenance tool chooses the earlier
+Release 1.8.3 bundles 2026-01-01 through 2027-12-31 (dataset 2026.12.26.4); its
+review reminder is 2027-10-01. (The 1.8.0 candidate this section was first
+written for covered only 2026-01-01 through 2026-12-25.) The maintenance tool chooses the earlier
 of October 1 in the final covered year and 30 days before coverage expiration.
 An overdue reminder does not shift to a later year just because a manifest is
-regenerated. No 2027 holiday calendar is synthesized.
+regenerated. No year is synthesized: each year comes from that year's exchange circulars.
 
 ## Approved software discovery
 
