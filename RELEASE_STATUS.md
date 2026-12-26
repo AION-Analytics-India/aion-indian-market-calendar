@@ -13,7 +13,8 @@ answered as "none".
 | Older clients | 1.4.2 to 1.8.2 adopt the new data over a loopback server; no answer of any version gets worse. 1.8.2 answers 2027 on every helper, also in a running process. 1.8.0 and 1.8.1 refuse 2027 on the constructor, is_market_open and next_trading_day. Withdrawn 1.4.2 to 1.7.1 answer some 2027 questions wrongly, with or without the new data |
 | Artifacts | Wheel and sdist acceptance on three operating systems runs in the verification workflow for the exact release commit; publication needs the approval phrase in scripts/verify_publication_gate.py |
 | Not covered | BSE currency, debt and commodity; NSE debt, mutual fund and SLBS; Union Budget 2027 session; 2027 Muhurat timings |
-| Managed updater | Unchanged and not production-activated |
+| Python versions | Library: 3.10 and later; tested locally on 3.10.19, 3.11.14, 3.12.12, 3.13.9, 3.14.7 and 3.15.3 (installed wheel, full suite); CI matrix and publication gate 3.10 to 3.15 on three operating systems |
+| Managed updater | Unchanged and not production-activated; installs only on Python 3.10 to 3.14 |
 
 ## 1.8.2 (19 December 2026): year selection
 

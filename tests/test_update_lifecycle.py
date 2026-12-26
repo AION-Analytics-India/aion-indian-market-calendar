@@ -41,7 +41,7 @@ def trust(key, **changes):
 def release(**changes):
     return {'schema_version': 1, 'project': 'aion-indian-market-calendar', 'approved': True,
             'approval_id': 'synthetic-boundary', 'channel': 'stable', 'sequence': 1,
-            'version': '1.8.1', 'compatibility_series': '1.8', 'requires_python': '>=3.10,<3.15',
+            'version': '1.8.1', 'compatibility_series': '1.8', 'requires_python': '>=3.10',
             **period(), 'artifacts': [{'filename': 'aion_indian_market_calendar-1.8.1-py3-none-any.whl',
                                      'size': 10, 'sha256': '0'*64}], **changes}
 
@@ -121,6 +121,11 @@ def test_no_setup_without_consent(tmp_path):
     assert not (tmp_path/'unused').exists()
 
 
+MANAGED_PYTHONS = ((3, 10), (3, 14))  # managed installation is verified natively only on these; the library runs on 3.10+
+
+
+@pytest.mark.skipif(not MANAGED_PYTHONS[0] <= sys.version_info[:2] <= MANAGED_PYTHONS[1],
+                    reason="managed installation is gated to Python 3.10-3.14; that gate is tested below")
 def test_missing_ensurepip_refused_before_root_creation(tmp_path, monkeypatch):
     from types import SimpleNamespace
     monkeypatch.setattr('importlib.util.find_spec', lambda name:None)
@@ -197,3 +202,13 @@ with u._lock():
         try:os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:pass
         process.wait(timeout=5)
+
+
+@pytest.mark.parametrize("version", [(3, 9, 18, "final", 0), (3, 15, 0, "final", 0)])
+def test_managed_installation_refuses_an_unverified_python_before_creating_anything(tmp_path, monkeypatch, version):
+    from types import SimpleNamespace
+    monkeypatch.setattr(sys, "version_info", version)
+    with pytest.raises(NotImplementedError, match="3.10-3.14"):
+        setup(SimpleNamespace(consent=True, root=tmp_path / "unused"))
+    assert not (tmp_path / "unused").exists()
+

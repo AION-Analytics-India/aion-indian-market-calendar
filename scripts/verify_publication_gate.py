@@ -18,7 +18,7 @@ VERSION = '1.8.3'
 APPROVAL = 'GO CALENDAR 1.8.3 2027 DATA'
 ARTIFACT = 'calendar-candidate'
 OS = ('ubuntu-24.04', 'macos-15', 'windows-2022')
-PYTHON = ('3.10', '3.11', '3.12', '3.13', '3.14')
+PYTHON = ('3.10', '3.11', '3.12', '3.13', '3.14', '3.15')
 REQUIRED_JOBS = {'build'} | {f'artifacts ({system}, {version})' for system in OS for version in PYTHON}
 
 

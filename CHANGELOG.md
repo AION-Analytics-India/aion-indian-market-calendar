@@ -24,6 +24,11 @@
 - The nine 2027 holidays that fall on a weekend are listed in the data for reference only; they are not events and do
   not appear in `holidays()`.
 - BSE equity now has its own 2027 records from BSE notice 20261222-8 (in 2026 BSE dates were mirrored from NSE).
+- **Python 3.10 and later.** The library requires Python 3.10 or newer, with no upper limit, and is now also tested on
+  Python 3.15 (CI matrix and publication gate: 3.10 to 3.15 on Linux, macOS and Windows). The optional managed software
+  updater still installs only on Python 3.10 to 3.14, where its lifecycle was verified; on other versions it refuses
+  before changing anything. Two updater tests used a release record that excluded 3.15 and now use the package's own
+  `>=3.10`.
 - Not covered: BSE currency, debt and commodity segments; NSE debt, mutual fund and SLBS segments; the 1 February 2027
   Union Budget session (not yet notified); per-contract commodity hours.
 - Calendar data and Python code update separately. Installs of 1.8.2 that may refresh receive the 2027 data and the

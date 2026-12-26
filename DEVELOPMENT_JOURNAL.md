@@ -160,3 +160,11 @@ in the data and bundled; a sweep over every 2026 day, market and sampled time sh
 MCX/TRD/636/2025 source correction is included. A compatibility matrix by version and API path replaced the earlier
 one-path claim (journal of mistakes). README states the separation of automatic data refresh and owner-controlled
 software upgrades.
+
+## 2026-12-26 - Python 3.10 and later
+
+Owner: "make it compatible for python 3.10 and above". The library already declared >=3.10 with no upper limit; it was
+tested only to 3.14. On 3.15.3 the installed wheel passed 534 of 537 tests; the three failures were updater tests whose
+synthetic release record declared <3.15 and one test that met the updater's 3.10-3.14 gate before its own check. The
+fixture now declares >=3.10, that test skips outside the gate, and a new test pins the gate. CI and the publication gate
+now require 3.10 to 3.15 on all three operating systems. The managed updater's own range is unchanged.
