@@ -143,3 +143,10 @@ run (51902778899) failed in every artifact job: scripts/verify_independent_contr
 the release-artifact step runs, had three cases asserting that 2027 dates are refused. Their purpose is "an uncovered
 year refuses"; they now use 2028. Do instead: before pushing a release candidate, run
 scripts/verify_release_artifacts.py inventory and test locally, not only pytest.
+
+## 2026-12-26 - token upload without stating the loss of provenance
+
+When the founder chose a token upload for 1.8.3, the agent byte-checked the CI artifacts and uploaded them, but did not
+say first that a token upload carries no PyPI provenance attestation, which 1.8.1 and 1.8.2 had. PyPI now shows "Loss
+of provenance" for 1.8.3, and attestations cannot be added later. Do instead: before any upload outside the publish
+workflow, state what is lost (PyPI attestations, Trusted Publishing identity) and let the founder decide after that.

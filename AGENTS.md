@@ -58,6 +58,10 @@ currency derivatives). It is maintained by AION Analytics.
   the exact CI-built artifacts of verify run 51905265052 (commit 4b4a7ba, tag v1.8.3), byte-checked against their
   SHA-256 before upload; nothing was rebuilt. The publish preflight (run 51907553343) had passed. PyPI shows the same
   hashes. The rule stands for later releases.
+- **Provenance.** Only the publish workflow (Trusted Publishing) gives PyPI provenance (PEP 740 attestations); an
+  upload with an API token has none, and PyPI then shows "Loss of provenance" for that release, permanently (1.8.3).
+  Before any token upload, say this to the founder in so many words and get the decision after it. The publish job
+  sets `attestations: true` and fails if PyPI shows no provenance for an uploaded file.
 - **Nothing private.** No credentials, no internal paths, no server details, nothing about systems
   outside this repository.
 

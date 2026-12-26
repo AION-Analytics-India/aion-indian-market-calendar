@@ -8,6 +8,11 @@ sdist sha256 1b7a03b4037db66f47a53bf2e98bbf531eb6222672b74feb563893311f36e7a6; P
 hashes. The CI run passed build and 18 artifact jobs (Linux, macOS, Windows; Python 3.10 to 3.15) and the publish
 preflight run 51907553343 passed; the publish workflow itself was not used for the upload.
 
+Provenance: 1.8.3 has no PyPI provenance attestation (PyPI shows "Loss of provenance"; 1.8.1 and 1.8.2 have
+attestations from publish.yml). Verify 1.8.3 by its SHA-256 against the GitHub release v1.8.3 and CI run 51905265052.
+Attestations cannot be added to a published release; the next release goes through the publish workflow, which now
+sets `attestations: true` and fails if PyPI shows no provenance.
+
 Bundled dataset 2026.12.26.2: the 2026 file of 1.8.2 unchanged, plus 2027 from the exchanges' 2027 circulars,
 read directly. One behaviour change: an announced Muhurat without notified timings is refused instead of
 answered as "none".

@@ -99,3 +99,27 @@ jobs:
         with:
           packages-dir: approved/accepted/dist/
           skip-existing: false
+          # PEP 740 provenance through Trusted Publishing. Explicit so a later edit cannot silently drop it:
+          # release 1.8.3 was uploaded with an API token outside this workflow and has no provenance on PyPI.
+          attestations: true
+      - name: Verify PyPI provenance for every uploaded file
+        shell: python
+        run: |
+          import json, pathlib, sys, time, urllib.request
+          files = sorted(p.name for p in pathlib.Path('approved/accepted/dist').iterdir() if p.suffix in ('.whl', '.gz'))
+          version = files[0].split('-')[1].removesuffix('.tar.gz')
+          missing = []
+          for name in files:
+              url = f'https://pypi.org/integrity/aion-indian-market-calendar/{version}/{name}/provenance'
+              for attempt in range(10):
+                  try:
+                      doc = json.loads(urllib.request.urlopen(url, timeout=30).read())
+                      publisher = doc['attestation_bundles'][0]['publisher']
+                      print(name, 'provenance OK', json.dumps(publisher))
+                      break
+                  except Exception as exc:
+                      time.sleep(30)
+              else:
+                  missing.append(name)
+          if missing:
+              sys.exit('No PyPI provenance for: ' + ', '.join(missing))

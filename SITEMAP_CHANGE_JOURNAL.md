@@ -137,3 +137,5 @@ CAL-STORE native error boundary corrected without changing store topology, rule/
 2026-12-26 (release 1.8.3, later): CAL-DATA moves to dataset 2026.12.26.4 (shared data bbc3cb4): the 2026 file gains MCX_SPECIAL_20260115 and corrected MCX source references. CAL-TESTS gains test_2026_mcx_correction.py; test_calendar.py's 15 January 2026 MCX expectation is corrected. No code or dependency change.
 
 2026-12-26 (release 1.8.3, Python 3.10 and later): CAL-PACKAGE adds the Python 3.15 classifier (requires-python stays >=3.10, no upper limit); CAL-RELEASE adds 3.15 to the verify-candidate matrix and to the publication gate's required jobs. CAL-UPDATER unchanged: managed installation stays limited to Python 3.10 to 3.14, now covered by a gate test.
+
+2026-12-26 (after 1.8.3): CAL-RELEASE publish job sets attestations: true explicitly and gains a step that fails unless PyPI shows provenance for every uploaded file. No package code or data change.
