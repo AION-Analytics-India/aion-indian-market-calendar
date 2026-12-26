@@ -168,3 +168,10 @@ tested only to 3.14. On 3.15.3 the installed wheel passed 534 of 537 tests; the 
 synthetic release record declared <3.15 and one test that met the updater's 3.10-3.14 gate before its own check. The
 fixture now declares >=3.10, that test skips outside the gate, and a new test pins the gate. CI and the publication gate
 now require 3.10 to 3.15 on all three operating systems. The managed updater's own range is unchanged.
+
+## 2026-12-26 - release 1.8.3 published
+
+CI verify run 51905265052 passed (after a probe fix, a skip fix and a re-run of three macOS jobs cancelled for runner
+capacity); the publish preflight passed. On the founder's written instruction the exact CI artifacts were uploaded with
+twine; PyPI and the GitHub release v1.8.3 show the CI hashes, and a clean install from PyPI answers the 2027 checks
+offline. AGENTS.md records the exception.

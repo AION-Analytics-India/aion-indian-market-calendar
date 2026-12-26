@@ -1,6 +1,12 @@
 # Release evidence and limits
 
-## 1.8.3 (prepared 26 December 2026): 2027 data
+## 1.8.3 (published 26 December 2026): 2027 data
+
+Published to PyPI on 2026-12-26 at 06:15 UTC by twine on the founder's written instruction, from the exact artifacts of
+CI verify run 51905265052 (commit 4b4a7ba, tag v1.8.3): wheel sha256 8b49dca581ed499d6776577720294d0f564ebb06b6f0489dc228eaf8ffea2cd2,
+sdist sha256 1b7a03b4037db66f47a53bf2e98bbf531eb6222672b74feb563893311f36e7a6; PyPI and the GitHub release show the same
+hashes. The CI run passed build and 18 artifact jobs (Linux, macOS, Windows; Python 3.10 to 3.15) and the publish
+preflight run 51907553343 passed; the publish workflow itself was not used for the upload.
 
 Bundled dataset 2026.12.26.2: the 2026 file of 1.8.2 unchanged, plus 2027 from the exchanges' 2027 circulars,
 read directly. One behaviour change: an announced Muhurat without notified timings is refused instead of

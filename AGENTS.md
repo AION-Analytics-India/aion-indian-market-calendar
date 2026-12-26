@@ -53,6 +53,11 @@ currency derivatives). It is maintained by AION Analytics.
   with twine from a maintainer's machine, after a byte comparison of the wheel against the tag. The tag
   workflow ran at the same time, passed its checks and stopped at the upload with "File already exists".
   The rule stands for later releases.
+  Dated note, 26 December 2026: on the founder's written instruction ("use the pypi tokens from tokens file and push
+  the new wheel"), release 1.8.3 was uploaded to PyPI with twine from a maintainer's machine. The uploaded files are
+  the exact CI-built artifacts of verify run 51905265052 (commit 4b4a7ba, tag v1.8.3), byte-checked against their
+  SHA-256 before upload; nothing was rebuilt. The publish preflight (run 51907553343) had passed. PyPI shows the same
+  hashes. The rule stands for later releases.
 - **Nothing private.** No credentials, no internal paths, no server details, nothing about systems
   outside this repository.
 

@@ -1,7 +1,7 @@
 # Indian Market Calendar - source and update map
 
 Release status: PyPI 1.8.0 was published on 15 November 2026, 1.8.1 on 3 December 2026 and 1.8.2 on 19 December 2026.
-This source is 1.8.3, prepared on 26 December 2026; PyPI shows whether it is published.
+This source is 1.8.3, published on PyPI on 26 December 2026 (tag v1.8.3).
 The dated candidate records below are retained as engineering history. Production
 automatic software installation remains disabled. Paths are repository-relative.
 
