@@ -14,8 +14,8 @@ import zipfile
 
 REPO = 'AION-Analytics-India/aion-indian-market-calendar'
 PROJECT = 'aion-indian-market-calendar'
-VERSION = '1.8.2'
-APPROVAL = 'GO CALENDAR 1.8.2 YEAR SELECTION ONLY'
+VERSION = '1.8.3'
+APPROVAL = 'GO CALENDAR 1.8.3 2027 DATA'
 ARTIFACT = 'calendar-candidate'
 OS = ('ubuntu-24.04', 'macos-15', 'windows-2022')
 PYTHON = ('3.10', '3.11', '3.12', '3.13', '3.14')

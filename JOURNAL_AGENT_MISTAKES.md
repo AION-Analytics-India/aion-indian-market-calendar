@@ -106,3 +106,24 @@ Earlier Windows boundary tests synthesized winerror5/32/33 but missed CRT errno-
 ## 2026-12-19 - offline example broken by 1.8.1
 
 Release 1.8.1 moved the range end to 31 December and left 25 December in examples/offline_session_checks.py and its tutorial, so the example failed on the released version. No test ran it. tests/test_version_consistency.py now runs it.
+
+
+## 2026-12-26 - BSE dates mirrored although the BSE notice could be read
+
+The first 2027 data commit in the shared data repository (a0fe921, not published) copied the NSE equity dates to BSE and
+said the BSE notice "could not be opened", because the BSE notice page renders empty for an automated read. The notice
+PDF itself was downloadable at bseindia.com/downloads/UploadDocs/Notices/<number>/<number>.pdf. An independent check found
+it. Do instead: try the notice PDF address before recording a source as unread. The reconciled data (770245d) cites
+BSE notice 20261222-8.
+
+## 2026-12-26 - next_trading_day expectation written from memory
+
+A new 2027 test expected next_trading_day("NSE", "2026-12-31") to return 1 January 2027. The function answers "on or
+after" and returned 31 December, which is correct. The test was wrong, not the code; it was corrected before commit.
+Read the docstring and the existing tests before asserting an API's semantics.
+
+## 2026-12-26 - found: 15 January 2026 MCX morning closure missing
+
+MCX/TRD/017/2026 (12 January 2026) closed the MCX morning session on 15 January 2026 for the Maharashtra municipal
+election; the 2026 data has no MCX event for that day, so the package answers that MCX traded normally. Not changed in
+1.8.3, which leaves 2026 behaviour as it was; recorded for a separate reviewed correction.

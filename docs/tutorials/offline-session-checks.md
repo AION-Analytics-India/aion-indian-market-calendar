@@ -63,7 +63,7 @@ The program checks an ordinary January session, the bundled Republic Day closure
 
 The installed distribution exposes NSE, NSE_EQUITY, NSE_EQUITY_FNO_UNDERLYING, NSE_EQUITY_DERIVATIVES, BSE_EQUITY, BSE_EQUITY_FNO_UNDERLYING, BSE_EQUITY_DERIVATIVES, NSE_CURRENCY_DERIVATIVES, NSE_COMMODITY_DERIVATIVES, MCX, NSE_INTEREST_RATE_DERIVATIVES and NSE_CORPORATE_BONDS session definitions. Use the documented segment rather than inventing a shorthand such as NSE_FO. The example tests four named markets only; it does not certify every session rule. [Published package](https://pypi.org/project/aion-indian-market-calendar/).
 
-Timezone-aware inputs are converted to Asia/Kolkata. Naive datetimes are interpreted in that timezone; a date alone becomes midnight and is unsuitable for asking whether an intraday session is open. The bundled coverage in 1.8.1 and 1.8.2 is 2026-01-01 through 2026-12-31. Check covers; an unsupported date must raise rather than return an assumed closure. [Public implementation](https://github.com/AION-Analytics-India/aion-indian-market-calendar).
+Timezone-aware inputs are converted to Asia/Kolkata. Naive datetimes are interpreted in that timezone; a date alone becomes midnight and is unsuitable for asking whether an intraday session is open. The bundled coverage is 2026-01-01 through 2026-12-31 in 1.8.1 and 1.8.2, and 2026-01-01 through 2027-12-31 in 1.8.3; a calendar built for one year, such as `IndiaMarketCalendar.bundled(2026)`, covers that year. Check covers; an unsupported date must raise rather than return an assumed closure. [Public implementation](https://github.com/AION-Analytics-India/aion-indian-market-calendar).
 
 ## FAQ and limits
 

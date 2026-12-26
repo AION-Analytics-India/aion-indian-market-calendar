@@ -140,3 +140,15 @@ Owner request to fix developer discovery. The README opened with release notes, 
 ## 2026-12-19 - release 1.8.2 prepared: year selection
 
 The year selection change was reviewed against a fixed clock at midnight of 1 January 2027. Found and corrected: the settlement, phase, Muhurat and expiry helpers raised FileNotFoundError, not the documented ValueError, for a year without data; a plain calendar object in a running program stayed with the year it was built in, and one built after New Year would have refused the old year; settlement_holidays() without a year would have listed the earlier year; a caller's empty calendar was replaced by the bundled one; the offline example still expected the 1.8.0 range end. The real refresh path was run over loopback HTTP with an invented second year, hash checks included. No 2027 date is bundled: NSE had not published its list on 19 December 2026. Not changed: events_on(), between() and upcoming() list the recorded events and return nothing for an unloaded year, they do not refuse. Open before 2027 data is published: confirm that NSE Clearing's 2027 holidays equal the currency derivatives closures, because the settlement answer relies on that equality, which was checked for 2026 only.
+
+
+## 2026-12-26 - release 1.8.3 prepared: 2027 data
+
+Owner request: reconcile the 2027 data against every 2027 exchange circular and an independent check list, then
+prepare a release that bundles it. Sixteen documents were read from the exchanges (NSE, NSE Clearing, BSE, MCX). The
+data commit, the check list and the circulars agree on every market and date; the reconciliation added BSE's own
+records, per-event circular citations, a Muhurat announcement without a session, weekend reference dates and a source
+register. Code change: muhurat_session refuses an announced Muhurat that has no notified timings. The year-selection
+rehearsal runs on the 1.8.2 one-year dataset, as its own docstring foresaw. A settlement proposal is in
+docs/proposals/settlement-calendar.md. AGENTS.md gains yearly checks, including the 1 February Union Budget session
+(check in the second week of January). SITE_MAP.md is updated.

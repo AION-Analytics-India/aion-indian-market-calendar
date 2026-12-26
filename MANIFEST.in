@@ -6,4 +6,6 @@ recursive-include scripts *.sh *.py
 recursive-include .github/workflows *.yml
 recursive-include src/aion_indian_market_calendar/data *.json
 exclude .locks/*
+# A maintainer's local journal (excluded from git) must never enter a source distribution built locally.
+exclude docs/MISTAKES_JOURNAL.md
 global-exclude *.pyc

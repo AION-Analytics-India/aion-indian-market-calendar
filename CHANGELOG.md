@@ -1,3 +1,33 @@
+# 1.8.3 (2027 data): NSE, BSE and MCX holidays and commodity sessions for 2027
+
+- **2027 is bundled.** The data now covers 1 January 2026 to 31 December 2027 (dataset 2026.12.26.2, the same files as
+  [aion-market-calendar-data](https://github.com/AION-Analytics-India/aion-market-calendar-data) commit 770245d). The 2026
+  file is unchanged. Dates in 2028 are refused with `ValueError`.
+- Sources, each read from the exchange on 26 December 2026: NSE/CMTR/78111, NSE/FAOP/78112, NSE/CD/78114, NSE/DS/78120,
+  NSE/COM/78146, NSE/NMFTM/78143; NSE Clearing NCL/CMPT/78124, 78129, 78132, 78136 and NCL/CD/78137; BSE notices
+  20261222-8, -18, -34 and -50; MCX/TRD/719/2026. Every 2027 event names its own circular.
+- Equity cash and equity derivatives, NSE and BSE: 10 weekday holidays. Currency derivatives, interest rate derivatives
+  and corporate bonds: 14 (adding 19 February, 1 April, 7 April and 20 May). NSE Clearing settlement holidays are the
+  same 14, so `settlement_holidays(2027)` and `is_settlement_day` answer for 2027 with no API change.
+- MCX and NSE commodity derivatives: closed on 26 January, 26 March and 29 October; morning session only on 1 January;
+  evening session only on 10 March, 22 March, 14, 15 and 19 April, 17 May and 16 June. The evening close is 23:55 on
+  10 March (winter hours run to 12 March) and 23:30 on the others (US daylight saving from 14 March).
+- **Muhurat Trading on 29 October 2027** is announced by the exchanges without timings. It is recorded as an announcement
+  without a session. `muhurat_session` and `is_muhurat_trading` now raise `ValueError` for a market whose Muhurat is
+  announced but not yet timed, instead of answering that there is none; NSE F&O trading-day questions for that day raise
+  as before for an unknown special schedule. Regular sessions that day are closed.
+- The nine 2027 holidays that fall on a weekend are listed in the data for reference only; they are not events and do
+  not appear in `holidays()`.
+- BSE equity now has its own 2027 records from BSE notice 20261222-8 (in 2026 BSE dates were mirrored from NSE).
+- Not covered: BSE currency, debt and commodity segments; NSE debt, mutual fund and SLBS segments; the 1 February 2027
+  Union Budget session (not yet notified); per-contract commodity hours.
+- Installs of 1.8.2 that may refresh receive the same 2027 data at their next daily check. Upgrading matters for
+  installs that never refresh.
+- Tests: a 2027 check list prepared independently from the exchange notices (tests/fixtures/AION-India-2027-holiday-checks.json)
+  drives new tests for every holiday, session boundary, evening close, time zone, weekend date, Muhurat, settlement,
+  alias and the 2026 to 2027 transition. The year-selection rehearsal now runs on the 1.8.2 one-year dataset, kept as
+  tests/fixtures/dataset_2026_12_03.
+
 # 1.8.2 (2026-12-19): the year comes from the date asked about
 
 **This release contains no 2027 dates.** As of 19 December 2026 NSE has not published its 2027 holidays. Dates in 2027 are

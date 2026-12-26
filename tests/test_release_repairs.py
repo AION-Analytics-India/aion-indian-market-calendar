@@ -108,7 +108,9 @@ def test_rejected_refresh_retains_valid_generation(tmp_path,monkeypatch,fault):
     assert not store.refresh_succeeded(result), result
     assert original.get_session('2026-11-08',market='NIFTY')==before
     assert not (store.CACHE_DIR/'ACTIVE').exists()
-    with pytest.raises(ValueError):original.is_trading_day('2027-01-26')
+    # The bundled years stay: 2027 is answered from them (26 January is a holiday), 2028 is refused.
+    assert original.is_trading_day('2027-01-26') is False
+    with pytest.raises(ValueError):original.is_trading_day('2028-01-26')
 
 
 def test_review_due_is_visible(cal,monkeypatch,tmp_path):
@@ -117,10 +119,10 @@ def test_review_due_is_visible(cal,monkeypatch,tmp_path):
     monkeypatch.setattr(store,'CACHE_DIR',tmp_path)
     store._state.update(loaded=False,data={},source='none',warned=set())
     status=store.status()
-    # Data 2026.12.03.1 manifest (python -m ingest publish): next review 1 October 2027.
+    # Data 2026.12.26.2 manifest (python -m ingest publish): next review 1 October 2027.
     assert status['next_review_date']=='2027-10-01'
     assert status['review_due'] is (date.today() >= date(2027, 10, 1))
-    assert status['years']==[2026]
+    assert status['years']==[2026, 2027]
 
 
 def test_unknown_legacy_nse_fo_special_schedule_refuses():

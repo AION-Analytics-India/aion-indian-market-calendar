@@ -56,6 +56,16 @@ currency derivatives). It is maintained by AION Analytics.
 - **Nothing private.** No credentials, no internal paths, no server details, nothing about systems
   outside this repository.
 
+## Yearly data checks
+
+- **December:** the exchanges publish next year's holidays. Add the year in the shared data repository from the
+  circulars of NSE, NSE Clearing, BSE and MCX, read from the exchanges, and bundle it in a release.
+- **Second week of January:** 1 February is the Union Budget day. The exchanges announce a special or changed session
+  for it close to the date, also when it falls on a weekend or a holiday. Check their circulars for the 1 February
+  timings and add the session to the shared data when it is notified (owner instruction, 26 December 2026).
+- **When Muhurat timings are notified** (usually October): replace the year's Muhurat announcement, which has no
+  session, with the notified sessions.
+
 Run tests offline. POSIX: `AION_IN_CALENDAR_OFFLINE=1 python -m pytest -q`.
 For native Windows library/artifacts use scripts/verify_release_artifacts.py
 with --scope library; scheduler lifecycle is a separate gate. No CI push or

@@ -16,10 +16,10 @@ def valid():
     jobs = [{'name': name, 'conclusion': 'success'} for name in gate.REQUIRED_JOBS]
     artifact = {'name': gate.ARTIFACT, 'expired': False, 'workflow_run': {'id': 10}}
     inventory = {'artifacts': [
-        {'filename': 'aion_indian_market_calendar-1.8.2-py3-none-any.whl', 'sha256': 'b' * 64},
-        {'filename': 'aion_indian_market_calendar-1.8.2.tar.gz', 'sha256': 'c' * 64}]}
+        {'filename': 'aion_indian_market_calendar-1.8.3-py3-none-any.whl', 'sha256': 'b' * 64},
+        {'filename': 'aion_indian_market_calendar-1.8.3.tar.gz', 'sha256': 'c' * 64}]}
     kwargs = dict(source_sha=sha, current_sha=sha, wheel_sha='b' * 64, sdist_sha='c' * 64,
-                  ref='refs/tags/v1.8.2', mode='publish', approval='GO CALENDAR 1.8.2 YEAR SELECTION ONLY', version_exists=False)
+                  ref='refs/tags/v1.8.3', mode='publish', approval='GO CALENDAR 1.8.3 2027 DATA', version_exists=False)
     return run, jobs, artifact, inventory, kwargs
 
 

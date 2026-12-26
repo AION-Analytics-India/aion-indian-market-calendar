@@ -1,5 +1,20 @@
 # Release evidence and limits
 
+## 1.8.3 (prepared 26 December 2026): 2027 data
+
+Bundled dataset 2026.12.26.2: the 2026 file of 1.8.2 unchanged, plus 2027 from the exchanges' 2027 circulars,
+read directly. One behaviour change: an announced Muhurat without notified timings is refused instead of
+answered as "none".
+
+| Gate | Evidence / boundary |
+| --- | --- |
+| 2027 data | tests/test_2027_calendar.py, driven by an independently prepared check list (tests/fixtures/AION-India-2027-holiday-checks.json) |
+| 2026 data | File and hash unchanged from 1.8.2; the full suite passes |
+| Older clients | Published 1.5.1 to 1.8.2 adopt the two-year data over a loopback server and keep their 2026 answers; 1.6.0 and later answer the sampled 2027 checks. 1.5.1 answers 2027 from weekday rules, as it does without this data |
+| Artifacts | Wheel and sdist acceptance on three operating systems runs in the verification workflow for the exact release commit; publication needs the approval phrase in scripts/verify_publication_gate.py |
+| Not covered | BSE currency, debt and commodity; NSE debt, mutual fund and SLBS; Union Budget 2027 session; 2027 Muhurat timings |
+| Managed updater | Unchanged and not production-activated |
+
 ## 1.8.2 (19 December 2026): year selection
 
 No calendar data changed: the bundled dataset is 2026.12.03.1, the same files as

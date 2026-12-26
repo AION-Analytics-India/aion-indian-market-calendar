@@ -12,9 +12,9 @@ python -m pip install aion-indian-market-calendar
 ```
 
 No API key, account or network connection is needed: the calendar data ships inside the package.
-Python 3.10 to 3.14. Current release 1.8.2 covers **1 January to 31 December 2026**. It contains no 2027
-dates: as of 19 December 2026 NSE has not published its 2027 holidays. A date outside the covered range
-raises `ValueError` instead of guessing. See [2027 dates](#2027-dates).
+Python 3.10 to 3.14. Current release 1.8.3 covers **1 January 2026 to 31 December 2027**. The 2027 dates
+come from the 2027 holiday circulars of NSE, NSE Clearing, BSE and MCX (22 and 23 December 2026). A date
+outside the covered range raises `ValueError` instead of guessing. See [2027 dates](#2027-dates).
 
 ## Quick start
 
@@ -33,20 +33,31 @@ cal.is_market_open("2026-04-01T10:00:00+05:30", market="CDS")       # False: cur
 get_expiry_day("NIFTY", "2026-12-07", calendar=cal)                 # datetime.date(2026, 12, 8): weekly, Tuesday
 ```
 
-Every result above was produced by release 1.8.2 with `AION_IN_CALENDAR_OFFLINE=1` set.
+Every result above was produced by release 1.8.3 with `AION_IN_CALENDAR_OFFLINE=1` set.
 
 ## 2027 dates
 
-- **None are included in 1.8.2.** From 1 January 2027 a question about today is refused with `ValueError`
-  until the exchange's list is published and added to the
-  [shared data](https://github.com/AION-Analytics-India/aion-market-calendar-data).
-- **No new release is needed then.** An installed 1.8.2 that may refresh its data picks the new year up at its
-  next daily check, verifies its SHA-256 and answers from it, also in a program that is already running.
-  1.8.1 and earlier do not: their module helpers and plain constructor stay with 2026.
-- An install with `AION_IN_CALENDAR_OFFLINE=1` never refreshes and needs a later release that bundles 2027.
-- Build the calendar without a year, `IndiaMarketCalendar()`, or use the module helpers, to get an answer for
-  every loaded year. `IndiaMarketCalendar.bundled(2026)` is fixed to 2026 and refuses dates in 2027; only its
-  `next_trading_day` goes on into the next loaded year.
+Included from 1.8.3, inside the package, so they work offline too. Taken from the exchanges' 2027 holiday
+circulars; weekend holidays are not listed because a weekend is closed anyway.
+
+| Segment | Weekday closures in 2027 |
+| --- | --- |
+| NSE and BSE equity cash, NSE and BSE equity derivatives | 26 Jan, 10 Mar, 22 Mar, 26 Mar, 14 Apr, 15 Apr, 19 Apr, 17 May, 16 Jun, 29 Oct |
+| NSE currency derivatives, interest rate derivatives and corporate bonds | The ten above plus 19 Feb, 1 Apr, 7 Apr and 20 May |
+| NSE Clearing settlement (`settlement_holidays`, `is_settlement_day`) | The same fourteen as currency derivatives |
+| MCX and NSE commodity derivatives | 26 Jan, 26 Mar and 29 Oct closed. 1 Jan: morning session only. 10 Mar, 22 Mar, 14 Apr, 15 Apr, 19 Apr, 17 May and 16 Jun: evening session only, from 17:00 to 23:55 on 10 Mar and to 23:30 on the others |
+
+- **Muhurat Trading on 29 October 2027** is announced by NSE, BSE and MCX; the timings are not yet notified.
+  Until they are, `muhurat_session` and `is_muhurat_trading` raise `ValueError` for that day, NSE F&O
+  trading-day questions for that day raise `ValueError` as well, and the regular sessions are closed. The
+  timings will be added to the shared data when the exchanges notify them.
+- **1 February 2027 (Union Budget).** The exchanges announce any special or changed session close to the date.
+  None is in the data yet; it will be added to the shared data when notified.
+- **Updating.** An installed 1.8.2 that may refresh its data receives the same 2027 data at its next daily check,
+  without a new release. Earlier versions refresh too, but some of their helpers stay with 2026, so upgrade.
+  An install with `AION_IN_CALENDAR_OFFLINE=1` never refreshes: upgrade to 1.8.3.
+- Not covered: BSE currency, debt and commodity segments, NSE debt, mutual fund and SLBS segments, and
+  per-contract hours (agricultural commodities close earlier in the evening).
 
 ## When to use this package instead of a general exchange calendar
 
@@ -72,9 +83,9 @@ For Lithuanian and other EU venues, see the companion package
 
 ## Covered dates and markets
 
-Version 1.8.2 bundles Indian dataset 2026.12.03.1, the same as 1.8.1, with declared coverage
-**2026-01-01 through 2026-12-31** (1.8.0 bundled 2026.11.14, ending 2026-12-25).
-No Indian 2027 holiday payload is available in this version. Unsupported session/date questions raise, including
+Version 1.8.3 bundles Indian dataset 2026.12.26.2 with declared coverage **2026-01-01 through 2027-12-31**:
+the 2026 file is the same as in 1.8.1 and 1.8.2, and the 2027 file is new. Dates in 2028 and later are refused.
+Unsupported session/date questions raise, including
 next-trading-day searches that exhaust coverage. A calculated seasonal time
 extending into another year is not holiday coverage for that year.
 
@@ -86,7 +97,7 @@ extending into another year is not holiday coverage for that year.
 | Non-agri commodity schedules | MCX/NSE seasonal close at 23:30 during US daylight saving and 23:55 otherwise, subject to sourced overrides. Agricultural contract hours are not modeled. |
 | Settlement | NSE Clearing-style date utility, distinct from trading. Not a universal BSE/MCX/banking settlement service. |
 | Expiries | NIFTY weekly Tuesday; listed NSE monthly indices last Tuesday; SENSEX Thursday. Covered holidays shift to the preceding trading day. No currency expiry or arbitrary contract master. |
-| Muhurat | Separate NSE non-CAS cash, CAS cash and F&O windows from CMTR/76941 and FAOP/76940. BSE/MCX timings retain their existing provisional label. Unknown NSE F&O special schedules refuse. |
+| Muhurat | Separate NSE non-CAS cash, CAS cash and F&O windows from CMTR/76941 and FAOP/76940. BSE/MCX timings retain their existing provisional label. Unknown NSE F&O special schedules refuse. 29 October 2027 is announced without timings and refuses until they are notified. |
 
 CDS aliases include `CDS`, `CURRENCY_DERIVATIVES`,
 `NSE_CURRENCY_DERIVATIVES` and the four INR symbols above. A trading day can be
@@ -300,7 +311,14 @@ See [the complete update contract](docs/UPDATE_CONTRACT.md).
 
 ## Release notes, corrections and upgrade advice
 
-### Latest release: 1.8.2 (19 December 2026)
+### Latest release: 1.8.3 (2027 data)
+
+The 2027 holidays and commodity sessions of NSE, BSE and MCX are bundled, read from the exchanges' 2027
+circulars; see [2027 dates](#2027-dates). Muhurat Trading on 29 October 2027 is recorded as announced without
+timings, and Muhurat questions for that day are refused until the timings are notified. 2026 answers are
+unchanged. Details: [CHANGELOG](CHANGELOG.md).
+
+### 1.8.2 (19 December 2026)
 
 The year now comes from the date asked about, so 2027 data will work once it is published; see
 [2027 dates](#2027-dates). It contains no 2027 dates. No holiday, session or event changed. A year without data is refused

@@ -1,0 +1,14 @@
+{
+  "dataset_version": "2026.12.03.1",
+  "files": {
+    "holidays_2026.json": "ec568988117b73192ffd35c2d6d1f03a7ce0ea29c71b3e18b8195061d9fa9b1e"
+  },
+  "last_updated": "2026-12-03T03:59:12+00:00",
+  "next_review_date": "2027-10-01",
+  "note": "Every file must verify against its hash before any is adopted. A partial adoption is how a 105-byte delta overwrote a larger data file on 2026-06-26.",
+  "schema_version": 1,
+  "source": "https://github.com/AION-Analytics-India/aion-market-calendar-data",
+  "years": [
+    2026
+  ]
+}

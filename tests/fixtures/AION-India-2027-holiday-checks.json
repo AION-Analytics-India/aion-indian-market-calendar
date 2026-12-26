@@ -1,0 +1,260 @@
+{
+  "as_of": "2026-12-26",
+  "timezone": "Asia/Kolkata",
+  "purpose": "Independent release test fixture. Map to package schema before use. No regular session on 29 October for schedules A/B/C. Apply special trading only when separately timed for that segment. Never infer settlement from trading.",
+  "schedules": {
+    "A": {
+      "regular_closed": [
+        "2027-01-26",
+        "2027-03-10",
+        "2027-03-22",
+        "2027-03-26",
+        "2027-04-14",
+        "2027-04-15",
+        "2027-04-19",
+        "2027-05-17",
+        "2027-06-16",
+        "2027-10-29"
+      ]
+    },
+    "B": {
+      "regular_closed": [
+        "2027-01-26",
+        "2027-02-19",
+        "2027-03-10",
+        "2027-03-22",
+        "2027-03-26",
+        "2027-04-01",
+        "2027-04-07",
+        "2027-04-14",
+        "2027-04-15",
+        "2027-04-19",
+        "2027-05-17",
+        "2027-05-20",
+        "2027-06-16",
+        "2027-10-29"
+      ]
+    },
+    "C": {
+      "regular_sessions_open": [
+        {
+          "date": "2027-01-01",
+          "morning": true,
+          "evening": false
+        },
+        {
+          "date": "2027-01-26",
+          "morning": false,
+          "evening": false
+        },
+        {
+          "date": "2027-03-10",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-03-22",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-03-26",
+          "morning": false,
+          "evening": false
+        },
+        {
+          "date": "2027-04-14",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-04-15",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-04-19",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-05-17",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-06-16",
+          "morning": false,
+          "evening": true
+        },
+        {
+          "date": "2027-10-29",
+          "morning": false,
+          "evening": false
+        }
+      ],
+      "session_boundary_ist": "17:00",
+      "note": "Use applicable instrument and date for close, 23:30 or 23:55 IST."
+    },
+    "HOLD": {
+      "reason": "BSE 20261222-34 reproduction lists Good Friday as 26 April (Monday) with Friday label. Verify original or correction. No production schedule assigned."
+    }
+  },
+  "weekend_reference_only": [
+    "2027-03-06",
+    "2027-05-01",
+    "2027-08-15",
+    "2027-09-04",
+    "2027-10-02",
+    "2027-10-09",
+    "2027-10-30",
+    "2027-11-14",
+    "2027-12-25"
+  ],
+  "segments": {
+    "NSE_cash": {
+      "schedule": "A",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NSE_equity_FO": {
+      "schedule": "A",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NSE_currency": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CD78114.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "MCX": {
+      "schedule": "C",
+      "source_read": "https://www.mcxindia.com/docs/default-source/circulars/english/2026/december/circular-719-2026.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "BSE_equity_and_equity_FO": {
+      "schedule": "A",
+      "source_read": "https://www.compliedai.com/updates/bse/trading-holidays-for-the-calendar-year-2027-for-equity-and-equity-deriva-10hsnx",
+      "evidence": "reproduced_notice",
+      "original_not_directly_read": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261222-8/20261222-8.pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NSE_debt": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/DS78120.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NSE_commodity": {
+      "schedule": "C",
+      "source_read": "https://nsearchives.nseindia.in/content/circulars/COM78146.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NSE_MF_Invest": {
+      "schedule": "A",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/NMF78143.pdf",
+      "evidence": "exchange_pdf"
+    },
+    "NSE_SLBS_transactions": {
+      "schedule": "A",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CMPT78124.pdf",
+      "evidence": "exchange_pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "BSE_currency_IRD_NDS_RST_triparty_repo": {
+      "schedule": "B",
+      "source_read": "https://www.compliedai.com/updates/bse/trading-holidays-for-the-calendar-year-2027-for-currency-derivatives-seg-xu5kcl",
+      "evidence": "reproduced_notice",
+      "original_not_directly_read": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261222-18/20261222-18.pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "BSE_StAR_MF": {
+      "schedule": "A",
+      "source_read": "https://exchangecirculars.com/circulars/bse/2026/bse-2026-12-22-ab3ff2bd04865463-holidays-for-the-year-2027-for-the-bse-star-mf-segment/",
+      "evidence": "secondary_summary",
+      "original_not_directly_read": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261222-50/20261222-50.pdf"
+    },
+    "BSE_commodity_EGR": {
+      "schedule": "HOLD",
+      "source_read": "https://www.compliedai.com/updates/bse/trading-holidays-for-the-calendar-year-2027-for-commodity-derivatives-an-37wazq",
+      "evidence": "reproduced_notice",
+      "original_not_directly_read": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261222-34/20261222-34.pdf",
+      "muhurat": {
+        "date": "2027-10-29",
+        "start": null,
+        "end": null,
+        "status": "announced_hours_pending"
+      }
+    },
+    "NCL_cash_settlement": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CMPT78129.pdf",
+      "evidence": "exchange_pdf"
+    },
+    "NCL_FO_settlement": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CMPT78136.pdf",
+      "evidence": "exchange_pdf"
+    },
+    "NCL_currency_settlement": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CD78137.pdf",
+      "evidence": "exchange_pdf"
+    },
+    "NCL_SLBS_settlement": {
+      "schedule": "B",
+      "source_read": "https://nsearchives.nseindia.com/content/circulars/CMPT78132.pdf",
+      "evidence": "exchange_pdf"
+    }
+  }
+}

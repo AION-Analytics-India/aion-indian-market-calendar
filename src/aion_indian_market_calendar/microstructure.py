@@ -261,6 +261,12 @@ def muhurat_session(
                     provisional=bool(metadata.get("timings_provisional")),
                     event_id=event.id,
                 )
+    # An announced Muhurat whose timings the exchange has not notified yet is an event without a
+    # session. Saying "no Muhurat" (None) would deny the announcement; inventing a window would guess.
+    if any(_is_muhurat_event(e) and cal._event_active_on_day(e, when) and not e.session_override
+           and cal._event_applies_to_market(e, key) for e in cal.all_events()):
+        raise ValueError(f"Muhurat trading on {when.isoformat()} is announced for {key}, "
+                         "but the exchange has not notified its timings")
     if key == "NSE_EQUITY_DERIVATIVES" and any(
         _is_muhurat_event(e) and cal._event_active_on_day(e, when) for e in cal.all_events()
     ):

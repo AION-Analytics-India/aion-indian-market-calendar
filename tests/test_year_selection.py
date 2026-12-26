@@ -3,7 +3,12 @@
 The second year here is INVENTED: 2026's rules, with one made-up holiday on Monday 4 January 2027. It exists in memory or
 on a loopback server inside a test. It is not a statement about any exchange's 2027 holidays.
 
-When real 2027 data is bundled, move BASE, NEXT and the dates on by one year."""
+When real 2027 data is bundled, move BASE, NEXT and the dates on by one year.
+
+Real 2027 data is bundled from 1.8.3. These tests keep their rehearsal by running on the one-year dataset that
+1.8.2 bundled (tests/fixtures/dataset_2026_12_03, dataset 2026.12.03.1) instead of the package data, so "a year
+without data" and "a second year published later" still mean 2027 here. tests/test_2027_calendar.py checks
+the real 2027 data."""
 import copy
 import functools
 import hashlib
@@ -23,7 +28,7 @@ import aion_indian_market_calendar as pkg
 from aion_indian_market_calendar import IndiaMarketCalendar, calendar, get_expiry_day, live_overrides, microstructure, store
 
 BASE, NEXT = 2026, 2027
-DATA = Path(pkg.__file__).parent / "data"
+DATA = Path(__file__).parent / "fixtures" / "dataset_2026_12_03"   # the 1.8.2 bundle: 2026 only
 HOLIDAY = "2027-01-04"                                   # invented
 MIDNIGHT = "2027-01-01T00:00:00+05:30"
 JAN5 = "2027-01-05T10:00:00+05:30"
@@ -54,6 +59,7 @@ def fresh(monkeypatch, tmp_path):
     """The bundled data only, an empty private cache, no network."""
     monkeypatch.setenv("AION_IN_CALENDAR_OFFLINE", "1")
     monkeypatch.setattr(store, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(store, "BUNDLED_DIR", DATA)
     for key, value in {"loaded": False, "data": {}, "source": "none", "warned": set(), "directory": None, "manifest": {},
                        "identity": None, "signature": None, "last_sync": 0.0, "last_attempt": 0.0, "last_refresh": None}.items():
         monkeypatch.setitem(store._state, key, value)
