@@ -124,12 +124,14 @@ def test_no_setup_without_consent(tmp_path):
 MANAGED_PYTHONS = ((3, 10), (3, 14))  # managed installation is verified natively only on these; the library runs on 3.10+
 
 
-@pytest.mark.skipif(not MANAGED_PYTHONS[0] <= sys.version_info[:2] <= MANAGED_PYTHONS[1],
-                    reason="managed installation is gated to Python 3.10-3.14; that gate is tested below")
 def test_missing_ensurepip_refused_before_root_creation(tmp_path, monkeypatch):
+    # No skip: the release gate counts a skipped test as a failure. Outside the managed range the version gate refuses
+    # first, which is the documented behaviour there; inside it, a missing ensurepip is refused.
     from types import SimpleNamespace
     monkeypatch.setattr('importlib.util.find_spec', lambda name:None)
-    with pytest.raises(RuntimeError, match='ensurepip'):setup(SimpleNamespace(consent=True, root=tmp_path/'unused'))
+    managed = MANAGED_PYTHONS[0] <= sys.version_info[:2] <= MANAGED_PYTHONS[1]
+    expected = (RuntimeError, 'ensurepip') if managed else (NotImplementedError, '3.10-3.14')
+    with pytest.raises(expected[0], match=expected[1]):setup(SimpleNamespace(consent=True, root=tmp_path/'unused'))
     assert not (tmp_path/'unused').exists()
 
 
