@@ -43,9 +43,10 @@ case('BANKNIFTY monthly holiday shift',lambda:ms.get_expiry_day('BANKNIFTY','202
 case('SENSEX Thursday holiday shift',lambda:ms.get_expiry_day('SENSEX','2026-03-23',calendar=cal),'2026-03-25')
 for index in ['BANKEX','USDINR']:
  case('Unsupported expiry '+index,lambda x=index:ms.get_expiry_day(x,'2026-11-13',calendar=cal),lambda v:isinstance(v,dict) and v.get('exception')=='ValueError')
-case('Unknown 2027 class trading day refuses',lambda:cal.is_trading_day(datetime(2027,1,26,10,tzinfo=ZoneInfo('Asia/Kolkata'))),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
-case('Unknown 2027 class market-open refuses',lambda:cal.is_market_open('2027-01-26T10:00+05:30'),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
-case('Unknown 2027-01-04 module trading refuses',lambda:ms.is_trading_day('2027-01-04',calendar=cal),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
+# From 1.8.3 the bundled data covers 2027; the first uncovered year is 2028.
+case('Unknown 2028 class trading day refuses',lambda:cal.is_trading_day(datetime(2028,1,26,10,tzinfo=ZoneInfo('Asia/Kolkata'))),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
+case('Unknown 2028 class market-open refuses',lambda:cal.is_market_open('2028-01-26T10:00+05:30'),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
+case('Unknown 2028-01-04 module trading refuses',lambda:ms.is_trading_day('2028-01-04',calendar=cal),lambda v:isinstance(v,dict) and v.get('exception') in ['ValueError','FileNotFoundError'])
 case('Aware date-taking trading helper uses IST date',lambda:ms.is_trading_day(datetime(2026,10,23,22,tzinfo=ZoneInfo('UTC')),calendar=cal),False)
 case('Aware date-taking settlement helper uses IST date',lambda:ms.is_settlement_day(datetime(2026,10,23,22,tzinfo=ZoneInfo('UTC')),calendar=cal),False)
 case('Source Muhurat NSE continuous window',lambda:[(s.open.strftime('%H:%M'),s.close.strftime('%H:%M')) for s in cal.get_session(date(2026,11,8),market='NSE')],[('14:20','15:30')],'regulatory_current_data')

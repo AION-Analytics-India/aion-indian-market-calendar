@@ -135,3 +135,11 @@ the module-level is_trading_day. A full matrix by API path showed that 1.8.0 and
 is_market_open and next_trading_day (as the 1.8.2 changelog says), and that 1.6.0 and 1.7.1 answer some 2027 questions
 wrongly. Do instead: test every public path (module helpers, constructor, explicit year, bundled year, running process,
 new interpreter) before stating what a version does; data acceptance is not API behaviour.
+
+## 2026-12-26 - the CI-only independent probe still expected 2027 to be refused
+
+Release 1.8.3 bundled 2027 and its local suites passed (539 tests on Python 3.10 to 3.15), but the first CI verify
+run (51902778899) failed in every artifact job: scripts/verify_independent_contract.py, the 42-case probe that only
+the release-artifact step runs, had three cases asserting that 2027 dates are refused. Their purpose is "an uncovered
+year refuses"; they now use 2028. Do instead: before pushing a release candidate, run
+scripts/verify_release_artifacts.py inventory and test locally, not only pytest.
