@@ -36,7 +36,7 @@ PyPI/pip do not push a notification to every previous installer. Follow [GitHub 
 
 - NSE and BSE equity cash and F&O-underlying cash; phased pre-open, continuous, closing auction and post-close timing where supported by effective-dated rules.
 - NSE and BSE equity derivatives as segment schedules, not a contract-level trading cutoff or a current instrument membership master.
-- **NSE Currency Derivatives Segment (CDS): INR pairs USDINR, EURINR, GBPINR and JPYINR, 09:00–17:00 India Standard Time**, subject to official holidays and special sessions. CDS uses currency-specific holidays distinct from equity. BSE CDS, cross-currency contracts and currency expiry calculations are not claimed.
+- **NSE Currency Derivatives Segment (CDS): INR pairs USDINR, EURINR, GBPINR and JPYINR, 09:00-17:00 India Standard Time**, subject to official holidays and special sessions. CDS uses currency-specific holidays distinct from equity. BSE CDS, cross-currency contracts and currency expiry calculations are not claimed.
 - MCX and supported NSE non-agricultural commodity schedules: seasonal closes 23:30 IST during US daylight saving and 23:55 IST otherwise, subject to sourced exceptions. Agricultural contract-specific hours are not modelled.
 - NSE Clearing-style settlement-day queries, separate from trading days. For 1 April 2026, NSE equities trade but CDS/settlement are closed.
 - Supported index expiry rules, confirmed NSE Muhurat special sessions and 7 December 2026 revised CAS rules. The package does not observe live exchange operations or unscheduled halts.

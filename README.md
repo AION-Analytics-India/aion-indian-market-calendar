@@ -16,6 +16,7 @@ No API key, account or network connection is needed: the calendar data ships ins
 Install once. Online installations receive verified exchange calendar updates automatically (a hash-checked
 data refresh, at most once a day). Offline installations work from the bundled data. Software upgrades stay
 under your control: a data refresh never installs Python code, and `pip` is never run for you.
+
 Python 3.10 and later (tested on 3.10 to 3.15). Current release 1.8.3 covers **1 January 2026 to 31 December 2027**. The 2027 dates
 come from the 2027 holiday circulars of NSE, NSE Clearing, BSE and MCX (22 and 23 December 2026). A date
 outside the covered range raises `ValueError` instead of guessing. See [2027 dates](#2027-dates).
